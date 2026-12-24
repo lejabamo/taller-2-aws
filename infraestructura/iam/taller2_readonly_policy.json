@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowListDemoPrefixOnly",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::taller2-clima-us-east-2-lejabamo",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "demo/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AllowReadOnlyDemoObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::taller2-clima-us-east-2-lejabamo/demo/*"
+    }
+  ]
+}

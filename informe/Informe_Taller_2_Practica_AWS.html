@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Actividad 9 — Taller 2: Práctica de Amazon Web Services (AWS)</title>
+  <style>
+    @page {
+      size: Letter;
+      margin: 13mm 15mm 16mm 15mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Calibri, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #1f2937;
+      line-height: 1.42;
+      font-size: 8.65pt;
+      margin: 0;
+      background: #ffffff;
+    }
+    .inst-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #9ca3af;
+      margin-bottom: 10px;
+    }
+    .inst-logo { width: 56px; height: auto; flex-shrink: 0; }
+    .inst-meta { flex: 1; }
+    .inst-uni { font-size: 9pt; font-weight: 700; color: #111827; margin-bottom: 1px; }
+    .inst-prog { font-size: 7.9pt; color: #4b5563; margin-bottom: 3px; }
+    .inst-title { font-size: 12pt; font-weight: 700; color: #111827; line-height: 1.2; margin-bottom: 3px; }
+    .inst-student { font-size: 8pt; color: #374151; }
+
+    .eyebrow {
+      font-size: 7.4pt; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #991b1b; margin-top: 2px; margin-bottom: 1px; page-break-after: avoid;
+    }
+    h1.sec-title {
+      font-size: 11.4pt; font-weight: 700; color: #111827; margin: 0 0 6px 0; page-break-after: avoid;
+    }
+    h2.sub-title {
+      font-size: 9.2pt; font-weight: 700; color: #111827; margin: 8px 0 4px 0; page-break-after: avoid;
+    }
+    p { margin: 0 0 6px 0; text-align: justify; }
+    ul, ol { margin: 0 0 6px 0; padding-left: 17px; }
+    li { margin-bottom: 2.5px; text-align: justify; }
+
+    table.hci-table {
+      width: 100%; border-collapse: collapse; margin: 5px 0 8px 0; font-size: 7.8pt;
+    }
+    table.hci-table thead th {
+      background: #e9ecef; color: #111827; font-weight: 700; text-align: left;
+      padding: 4px 6px; border-top: 1px solid #d1d5db; border-bottom: 1px solid #9ca3af;
+    }
+    table.hci-table tbody td {
+      padding: 4px 6px; border-bottom: 1px solid #e5e7eb; vertical-align: top; text-align: left;
+    }
+    table.hci-table tbody tr:last-child td { border-bottom: 1px solid #9ca3af; }
+    .col-phase { font-weight: 700; color: #111827; white-space: nowrap; }
+
+    code {
+      font-family: Consolas, "Courier New", monospace; font-size: 7.6pt;
+      color: #111827; background: #f3f4f6; padding: 0.5px 3px; border-radius: 2px;
+    }
+    a.live-link { color: #991b1b; text-decoration: underline; }
+    a.ref-link { color: #1f2937; text-decoration: underline; }
+
+    .method-note {
+      font-size: 7.8pt; font-style: italic; color: #374151; margin-top: 7px; line-height: 1.38; text-align: justify;
+    }
+    .note-box {
+      border-left: 3px solid #991b1b; background: #f9fafb; padding: 7px 10px;
+      margin: 7px 0 9px 0; font-size: 8.2pt; color: #1f2937; page-break-inside: avoid;
+    }
+    .diagram-wrap { margin: 6px 0 8px 0; page-break-inside: avoid; }
+    .caption { font-size: 7.6pt; font-style: italic; color: #4b5563; margin-top: 4px; text-align: left; }
+
+    .fig-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 6px 0 8px 0; page-break-inside: avoid;
+    }
+    .fig-card {
+      border: 1px solid #d1d5db; background: #ffffff; padding: 5px; border-radius: 2px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .fig-card img {
+      width: 100%; height: 125px; object-fit: contain; background: #ffffff;
+      border: 1px solid #e5e7eb; display: block;
+    }
+    .fig-card-caption { font-size: 7.4pt; font-style: italic; color: #374151; margin-top: 4px; line-height: 1.28; }
+
+    .fig-wide {
+      border: 1px solid #d1d5db; background: #ffffff; padding: 5px; border-radius: 2px;
+      margin: 6px 0 8px 0; page-break-inside: avoid;
+    }
+    .fig-wide img {
+      width: 100%; max-height: 205px; object-fit: contain; border: 1px solid #e5e7eb; display: block; margin: 0 auto;
+    }
+
+    .refs { padding-left: 0; }
+    .refs li {
+      font-size: 8pt; margin-bottom: 3.5px; padding-left: 14px; text-indent: -14px; list-style: none; text-align: left;
+    }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1: PORTADA COMPACTA E INTRODUCCIÓN ==================== -->
+  <div class="inst-header">
+    <img class="inst-logo" src="../../plantilla_univalle/escudo_univalle.jpeg" alt="Escudo Universidad del Valle" />
+    <div class="inst-meta">
+      <div class="inst-uni">Universidad del Valle · Facultad de Ingeniería</div>
+      <div class="inst-prog">Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes · Computación Distribuida y Frameworks para Aplicaciones Inteligentes</div>
+      <div class="inst-title">Actividad 9 — Taller 2: Práctica de Amazon Web Services (AWS)</div>
+      <div class="inst-student">Estudiante: Ing. Leonardo Javier Bastidas Moreno &nbsp;|&nbsp; Caso transversal: Monitor Climático de Colombia — Infraestructura y Servicios AWS</div>
+    </div>
+  </div>
+
+  <h2 class="sub-title" style="margin-top: 3px;">1. Introducción y objetivos</h2>
+  <p>
+    Este informe documenta el desarrollo académico y práctico del Taller 2 (Actividad 9, 15&nbsp;% de la nota definitiva), cuyo propósito es aplicar los conceptos y servicios fundamentales de <strong>Amazon Web Services (AWS)</strong> a lo largo de siete módulos clave: infraestructura global (Módulo 1), estructuras de la nube y cómputo EC2 (Módulo 2), consola y servicios principales (Módulo 3), servidores virtuales y alojamiento estático en S3 (Módulo 4), seguridad con IAM (Módulo 7), bases de datos relacionales y NoSQL (Módulo 10) y automatización de despliegues (Módulo 12).
+  </p>
+  <p>
+    Como hilo conductor técnico se adopta la evolución arquitectónica del <strong>Monitor Climático de Colombia</strong> desarrollado en el Taller 1, conservando intacta su instancia en ejecución (<code>taller1-weather-ec2</code>) y diferenciando en cada sección entre servicios estudiados conceptualmente, servicios explorados en consola y recursos efectivamente desplegados bajo control de costos.
+  </p>
+
+  <h2 class="sub-title">2. Alcance y estado de avance del documento</h2>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 19%;">Módulo</th>
+        <th style="width: 47%;">Alcance cubierto en el taller</th>
+        <th style="width: 34%;">Estado en esta versión</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">Módulo 1<br/>Infraestructura global</td>
+        <td>Preguntas base de nube e inicio de AWS, 2 hojas de trabajo originales, comparación <code>us-east-2</code> vs. <code>us-east-1</code> y práctica S3 privada.</td>
+        <td><strong>Incluido y verificado</strong> (Sección 3; Figuras 1A–1B).</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Módulo 2<br/>Estructura de la nube</td>
+        <td>Región, AZ y Edge Location; diagrama de infraestructura; comparativa IaaS/PaaS/SaaS; escenario combinado y caracterización real de EC2.</td>
+        <td><strong>Incluido y verificado</strong> (Sección 4; Figuras 2–3).</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Módulo 3<br/>Consola de AWS</td>
+        <td>Navegación de consola, descripción y aplicabilidad de los 11 servicios solicitados y análisis oficial del caso <strong>BMW Group</strong>.</td>
+        <td><strong>Incluido y verificado</strong> (Sección 5; Figura 4).</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Módulos 4 y 7<br/>EC2, S3 e IAM</td>
+        <td>Instancia EC2 independiente, sitio web estático en S3, marco de responsabilidad compartida y rol IAM con prueba permitido/denegado.</td>
+        <td><strong>Incluido y verificado</strong> (Secciones 6 y 7; Figuras 5–10).</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Módulo 10<br/>Bases de datos</td>
+        <td>Escenarios de decisión SQL vs. NoSQL, instancia RDS PostgreSQL con consultas y tabla DynamoDB de observaciones climáticas.</td>
+        <td><strong>Incluido y verificado</strong> (Sección 8; Figuras 10–15).</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Módulo 12<br/>Automatización</td>
+        <td>Plantilla CloudFormation YAML (validación, stack, update y limpieza) y despliegue administrado en Elastic Beanstalk (v1.0, v1.1 y rollback).</td>
+        <td><strong>Incluido y verificado</strong> (Sección 9; Figuras 16–20).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>Control de costos y aislamiento de entornos:</strong> las prácticas se ejecutan sobre una cuenta en <strong>AWS Free Plan</strong> (créditos promocionales disponibles: $140.00&nbsp;USD, consumo acumulado del mes: $0.00&nbsp;USD). Todos los recursos nuevos se etiquetan con <code>Project=Taller2-AWS</code> y se opera sin modificar la instancia pública del Taller 1 (<code>18.116.235.9</code>).
+  </div>
+
+  <p class="method-note">
+    Nota editorial: esta versión consolidada cubre los siete módulos obligatorios (Módulos 1, 2, 3, 4, 7, 10 y 12). Todas las capturas provienen de ejecuciones reales en la Consola de AWS y CloudShell el 23/12/2026 y fueron saneadas para omitir identificadores sensibles de cuenta y credenciales.
+  </p>
+
+  <!-- ==================== PÁGINA 2: MÓDULO 1 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 1 — INFRAESTRUCTURA GLOBAL</div>
+  <h1 class="sec-title">3. Fundamentos de Nube, Hojas de Trabajo y Práctica Regional</h1>
+
+  <h2 class="sub-title">3.1 Respuestas a las preguntas de la guía institucional</h2>
+  <ul>
+    <li><strong>¿Qué es la informática en la nube?</strong> Es la entrega bajo demanda de recursos de TI (cómputo, almacenamiento, bases de datos y redes) a través de Internet bajo pago por uso (<em>pay-as-you-go</em>), evitando la compra y operación directa de centros de datos físicos.</li>
+    <li><strong>¿Por qué las empresas la utilizan?</strong> Permite convertir gasto de capital (CapEx) en gasto variable (OpEx), aprovechar economías de escala, ajustar capacidad elásticamente sin sobredimensionar, aprovisionar entornos en minutos, reducir mantenimiento físico y desplegar servicios en múltiples regiones del mundo.</li>
+    <li><strong>¿Qué tipos de servicios existen?</strong> Por modelo de servicio se distinguen <strong>IaaS</strong> (infraestructura virtual), <strong>PaaS</strong> (plataforma administrada) y <strong>SaaS</strong> (aplicación lista para usuario final); por modelo de despliegue existen nube pública, privada e híbrida.</li>
+    <li><strong>¿En qué año comenzó AWS y con cuáles servicios?</strong> AWS inició operaciones comerciales en <strong>2006</strong> (tras una beta de colas en 2004) con tres servicios fundacionales: <strong>Amazon S3</strong> (marzo de 2006), <strong>Amazon SQS</strong> (julio de 2006) y <strong>Amazon EC2</strong> (agosto de 2006).</li>
+  </ul>
+
+  <h2 class="sub-title">3.2 Síntesis de las dos hojas de trabajo originales desarrolladas</h2>
+  <p>
+    Se descargaron y desarrollaron íntegramente las dos hojas de trabajo oficiales enlazadas en la guía (<code>AICv1-ES-Worksheet-S01M01-01-IntroCloudComputing.pdf</code> y <code>AICv1-ES-Worksheet-S01M01-02-UsingCloudServices.pdf</code>). En la primera se definieron con palabras propias los conceptos de nube, almacenamiento, AWS y servidor, se explicaron seis beneficios empresariales, se caracterizaron <strong>EC2, RDS, CloudFront y S3</strong> y se analizó el impacto social de la nube (acceso tecnológico, servicios digitales y retos de privacidad y soberanía de datos). En la segunda se resolvieron los cuatro casos prácticos propuestos:
+  </p>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Caso práctico (Hoja 2)</th>
+        <th style="width: 34%;">Necesidad principal identificada</th>
+        <th style="width: 44%;">Propuesta con servicios de AWS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">AnyCompany Lighting</td>
+        <td>Integrar ML en iluminación inteligente para ahorrar energía sin adquirir GPU propias.</td>
+        <td><strong>AWS IoT Core</strong> (telemetría), <strong>Amazon S3</strong> (histórico), <strong>Amazon SageMaker</strong> (entrenamiento ML) y <strong>AWS Lambda</strong> (reglas automáticas).</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Example Stock Corp.</td>
+        <td>Mantener datos sensibles en servidores privados y ganar elasticidad para transacciones.</td>
+        <td>Arquitectura híbrida con <strong>Amazon VPC</strong>, <strong>Direct Connect/VPN</strong>, <strong>IAM</strong>, <strong>KMS</strong>, <strong>CloudTrail</strong> y cómputo elástico en <strong>EC2</strong>.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">AnyCompany Gaming</td>
+        <td>Lanzar videojuego multijugador global 100&nbsp;% en la nube con latencia mínima.</td>
+        <td><strong>Amazon EC2 / GameLift</strong> multirregión, <strong>DynamoDB Global Tables</strong> para perfiles y <strong>Amazon CloudFront</strong> para distribución en borde.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Ejemplo Clothing Corp.</td>
+        <td>Alojar tienda web de baja inversión inicial, registrar compras y analizar patrones.</td>
+        <td><strong>Amazon S3 / Elastic Beanstalk</strong> (sitio web), <strong>Amazon RDS</strong> (clientes y ventas) y <strong>Athena + QuickSight</strong> (analítica comercial).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">3.3 Comparación regional y práctica en Amazon S3</h2>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Criterio</th>
+        <th style="width: 38%;"><code>us-east-2</code> — EE. UU. Este (Ohio)</th>
+        <th style="width: 38%;"><code>us-east-1</code> — EE. UU. Este (Norte de Virginia)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">Zonas de disponibilidad</td>
+        <td>3 AZs (<code>us-east-2a</code>, <code>us-east-2b</code>, <code>us-east-2c</code>).</td>
+        <td>6 AZs (<code>us-east-1a</code> a <code>us-east-1f</code>); región más antigua (2006).</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Servicios y costos base</td>
+        <td>S3 Standard desde $0.023/GB-mes; <code>t3.micro</code> $0.0104/h.</td>
+        <td>Tarifas base equivalentes; aloja planos de control globales (IAM, Billing).</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Resultado en práctica S3</td>
+        <td>Bucket privado <code>taller2-clima-us-east-2-lejabamo</code> operativo (creación, consulta, actualización y descarga verificadas).</td>
+        <td><strong>Restricción real de AWS Free Plan:</strong> proyecto asignado exclusivamente a <code>us-east-2</code> salvo cambio a plan de pago (Figura 1A).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M01_E01_infraestructura_global.png" alt="Restricción regional AWS Free Plan" />
+      <div class="fig-card-caption">Figura 1A (M01_E01). Restricción regional verificada en AWS Free Plan al intentar operar en <code>us-east-1</code> sin pasar a plan de pago.</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M01_E02_recursos_regionales.png" alt="Bucket S3 privado us-east-2" />
+      <div class="fig-card-caption">Figura 1B (M01_E02). Bucket privado <code>taller2-clima-us-east-2-lejabamo</code> (<code>Project=Taller2-AWS</code>) con objetos JSON creados, actualizados y descargados.</div>
+    </div>
+  </div>
+
+  <!-- ==================== PÁGINA 3: MÓDULO 2 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 2 — ESTRUCTURAS DE LA NUBE Y AMAZON EC2</div>
+  <h1 class="sec-title">4. Jerarquía Global, Modelos de Servicio y Caracterización de EC2</h1>
+
+  <h2 class="sub-title">4.1 Región, Zona de Disponibilidad y Ubicación de Borde</h2>
+  <p>
+    La infraestructura física de AWS se organiza jerárquicamente para equilibrar aislamiento de fallos, residencia de datos y baja latencia: cada <strong>Región</strong> agrupa al menos tres <strong>Zonas de Disponibilidad (AZ)</strong> físicamente separadas con energía y fibra metropolitana redundante, mientras las <strong>Ubicaciones de Borde (Edge Locations)</strong> acercan contenido en caché (CloudFront) y resolución DNS (Route 53) a los usuarios finales.
+  </p>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 760 165" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+        </marker>
+      </defs>
+      <!-- User -->
+      <rect x="8" y="54" width="116" height="58" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1.2"/>
+      <text x="66" y="77" text-anchor="middle" font-size="8.8" font-weight="700" fill="#111827">Usuario Final</text>
+      <text x="66" y="92" text-anchor="middle" font-size="7.6" fill="#4b5563">Colombia (Popayán)</text>
+      <!-- Edge -->
+      <rect x="158" y="48" width="144" height="70" rx="4" fill="#f9fafb" stroke="#991b1b" stroke-width="1.2"/>
+      <text x="230" y="68" text-anchor="middle" font-size="8.6" font-weight="700" fill="#991b1b">Ubicación de Borde</text>
+      <text x="230" y="83" text-anchor="middle" font-size="7.6" fill="#374151">Edge Location (PoP)</text>
+      <text x="230" y="96" text-anchor="middle" font-size="7.4" fill="#6b7280">CloudFront · Route 53</text>
+      <text x="230" y="108" text-anchor="middle" font-size="7.2" fill="#6b7280">Caché cercana / baja latencia</text>
+      <!-- Region -->
+      <rect x="336" y="8" width="414" height="150" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1.1"/>
+      <rect x="336" y="8" width="414" height="24" rx="4" fill="#1f2937"/>
+      <text x="543" y="24" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffffff">Región AWS: us-east-2 — EE. UU. Este (Ohio) · Aislamiento geográfico</text>
+      <!-- 3 AZs -->
+      <rect x="350" y="44" width="120" height="98" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+      <text x="410" y="60" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827">AZ us-east-2a</text>
+      <text x="410" y="76" text-anchor="middle" font-size="7.4" fill="#4b5563">Subred pública/privada</text>
+      <text x="410" y="90" text-anchor="middle" font-size="7.4" fill="#4b5563">EC2 / RDS (opcional)</text>
+      <text x="410" y="105" text-anchor="middle" font-size="7.1" fill="#6b7280">Energía y red aisladas</text>
+
+      <rect x="483" y="44" width="120" height="98" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+      <text x="543" y="60" text-anchor="middle" font-size="8.2" font-weight="700" fill="#111827">AZ us-east-2b</text>
+      <text x="543" y="76" text-anchor="middle" font-size="7.4" fill="#4b5563">Subred redundante</text>
+      <text x="543" y="90" text-anchor="middle" font-size="7.4" fill="#4b5563">Replicación S3 / DB</text>
+      <text x="543" y="105" text-anchor="middle" font-size="7.1" fill="#6b7280">Fibra metro baja latencia</text>
+
+      <rect x="616" y="44" width="120" height="98" rx="3" fill="#ffffff" stroke="#991b1b" stroke-width="1.1"/>
+      <text x="676" y="60" text-anchor="middle" font-size="8.2" font-weight="700" fill="#991b1b">AZ us-east-2c</text>
+      <text x="676" y="76" text-anchor="middle" font-size="7.4" fill="#1f2937">taller1-weather-ec2</text>
+      <text x="676" y="90" text-anchor="middle" font-size="7.4" fill="#4b5563">t3.micro · EBS gp3</text>
+      <text x="676" y="105" text-anchor="middle" font-size="7.1" fill="#6b7280">Amazon S3 (regional)</text>
+
+      <line x1="124" y1="83" x2="155" y2="83" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
+      <line x1="302" y1="83" x2="333" y2="83" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
+      <line x1="470" y1="92" x2="483" y2="92" stroke="#6b7280" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="603" y1="92" x2="616" y2="92" stroke="#6b7280" stroke-width="1" stroke-dasharray="2 2"/>
+    </svg>
+    <div class="caption">Figura 2. Jerarquía de infraestructura global de AWS aplicada al Monitor Climático de Colombia (Región <code>us-east-2</code>, 3 Zonas de Disponibilidad y Ubicación de Borde).</div>
+  </div>
+
+  <h2 class="sub-title">4.2 Comparativa IaaS, PaaS y SaaS y escenario integrado</h2>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 17%;">Modelo</th>
+        <th style="width: 28%;">Responsabilidad del cliente</th>
+        <th style="width: 27%;">Ejemplos AWS / industria</th>
+        <th style="width: 28%;">Rol en el Monitor Climático</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">IaaS</td>
+        <td>SO invitado, parches, contenedores, aplicación y datos.</td>
+        <td>Amazon EC2, VPC, EBS; Azure VMs; Compute Engine.</td>
+        <td>Contenedor Flask/Gunicorn en EC2 Ubuntu con control directo del runtime.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">PaaS</td>
+        <td>Código fuente y configuración de aplicación.</td>
+        <td>Elastic Beanstalk, Amazon RDS, App Engine, Heroku.</td>
+        <td>Motor PostgreSQL administrado (RDS) y despliegue web simplificado.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">SaaS</td>
+        <td>Uso funcional, gestión de usuarios y datos de negocio.</td>
+        <td>GitHub, Google Workspace, Microsoft 365, Canvas LMS.</td>
+        <td>Control de versiones colaborativo, reportes y correo institucional.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">4.3 Exploración real y selección de Amazon EC2</h2>
+  <p>
+    La exploración en consola (<strong>EC2 → Tipos de instancia</strong> en <code>us-east-2</code>, 1.237 tipos disponibles; Figura 3) permitió contrastar familias de propósito general (<code>t3</code>, <code>t4g</code>, <code>m6i</code>), cómputo (<code>c6i</code>), memoria (<code>r6i</code>), almacenamiento (<code>i4i</code>) y aceleradas (<code>g5</code>), así como sus volúmenes persistentes <strong>EBS</strong> (<code>gp3</code>), almacenamiento efímero (<em>Instance Store</em>) y conectividad dentro de <strong>VPC</strong>. Para el Monitor Climático se selecciona <strong><code>t3.micro</code></strong> (2 vCPU con capacidad de ráfaga, 1&nbsp;GiB RAM, arquitectura <code>x86_64</code>, volumen 8&nbsp;GiB <code>gp3</code>) por su equilibrio entre costo contenido y capacidad suficiente para peticiones HTTP ligeras.
+  </p>
+
+  <div class="fig-wide">
+    <img src="../evidencias/publicables/M02_E01_regiones_az.png" alt="Exploración de tipos de instancia EC2" />
+    <div class="caption">Figura 3 (M02_E01). Exploración real de familias, vCPUs, memoria, rendimiento de red y tarifas bajo demanda en EC2 (<code>us-east-2</code>, sin lanzamiento de instancias).</div>
+  </div>
+
+  <!-- ==================== PÁGINA 4: MÓDULO 3 (11 SERVICIOS) ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 3 — CONSOLA Y SERVICIOS DE AWS</div>
+  <h1 class="sec-title">5. Navegación de Consola, Once Servicios y Caso BMW Group</h1>
+
+  <h2 class="sub-title">5.1 Síntesis de los once servicios solicitados en la guía</h2>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 16%;">Servicio</th>
+        <th style="width: 34%;">Propósito técnico</th>
+        <th style="width: 25%;">Caso de uso general</th>
+        <th style="width: 25%;">Uso en Monitor Climático</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="col-phase">1. Amazon S3</td><td>Almacenamiento de objetos escalable y durable vía HTTPS.</td><td>Lagos de datos, respaldos y sitios estáticos.</td><td>Sitio estático (M4B) y archivo JSON (M1).</td></tr>
+      <tr><td class="col-phase">2. Amazon EC2</td><td>Servidores virtuales elásticos con control completo del SO.</td><td>APIs, contenedores y cómputo general.</td><td>Servidor Flask/Docker (T1 y Lab 4A).</td></tr>
+      <tr><td class="col-phase">3. Amazon EBS</td><td>Volúmenes de bloques persistentes conectados a EC2.</td><td>Discos raíz y datos transaccionales en VM.</td><td>Volumen raíz <code>gp3</code> de 8 GiB en EC2.</td></tr>
+      <tr><td class="col-phase">4. Amazon RDS</td><td>Bases de datos relacionales administradas (PostgreSQL, MySQL).</td><td>Sistemas SQL con respaldos automáticos.</td><td>Histórico relacional climático (Lab 10A).</td></tr>
+      <tr><td class="col-phase">5. DynamoDB</td><td>Base de datos NoSQL clave-valor administrada de baja latencia.</td><td>Telemetría IoT, sesiones y consultas por clave.</td><td>Observaciones por ciudad/fecha (Lab 10B).</td></tr>
+      <tr><td class="col-phase">6. AWS Lambda</td><td>Ejecución de código sin servidor activada por eventos.</td><td>Automatización ETL y APIs ligeras.</td><td>Candidato para ingesta periódica Open-Meteo.</td></tr>
+      <tr><td class="col-phase">7. Amazon VPC</td><td>Red virtual aislada con subredes, rutas y firewalls.</td><td>Segmentación de redes públicas y privadas.</td><td>Aislamiento de EC2 y acceso restringido RDS.</td></tr>
+      <tr><td class="col-phase">8. AWS IAM</td><td>Control granular de identidades, roles y políticas.</td><td>Mínimo privilegio entre usuarios y servicios.</td><td>Rol de solo lectura sobre bucket S3 (M7).</td></tr>
+      <tr><td class="col-phase">9. CloudTrail</td><td>Registro auditable de llamadas a las APIs de AWS.</td><td>Cumplimiento y trazabilidad de cambios.</td><td>Auditoría de operaciones <em>(estudiado)</em>.</td></tr>
+      <tr><td class="col-phase">10. CloudWatch</td><td>Métricas, registros (<em>logs</em>) y alarmas operativas.</td><td>Monitoreo de CPU, latencia y errores.</td><td>Observabilidad de instancias <em>(estudiado)</em>.</td></tr>
+      <tr><td class="col-phase">11. Redshift</td><td>Almacén analítico columnar (OLAP) a escala de petabytes.</td><td>Inteligencia de negocios sobre datos masivos.</td><td>Analítica plurianual <em>(solo estudiado)</em>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fig-wide">
+    <img src="../evidencias/publicables/M03_E01_consola_aws.png" alt="Consola de administración AWS" />
+    <div class="caption">Figura 4 (M03_E01). Navegación de la Consola de Administración de AWS mostrando categorías de servicios (Informática, Almacenamiento, Base de datos, Seguridad y Administración financiera).</div>
+  </div>
+
+  <!-- ==================== PÁGINA 5: CASO BMW GROUP Y REFERENCIAS ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 3 — ESTUDIO DE CASO EMPRESARIAL</div>
+  <h1 class="sec-title">5.2 Caso Empresarial Oficial: BMW Group (Cloud Data Hub)</h1>
+
+  <p>
+    Entre los tres casos indicados en la página 8 de la guía (Coca-Cola, BMW Group y FOX) se seleccionó <strong>BMW Group</strong> (<a class="live-link" href="https://aws.amazon.com/solutions/case-studies/bmw-group-case-study/"><em>Building with the Agility Needed to Democratize Data Usage at Scale</em></a>) por su relación directa con la arquitectura de datos a escala y el aprovechamiento de servicios administrados en la nube.
+  </p>
+
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Dimensión del análisis</th>
+        <th>Síntesis verificada a partir de la fuente primaria de AWS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">Problema y situación inicial</td>
+        <td>La infraestructura local (<em>on-premises</em>) del lago de datos resultaba rígida frente al crecimiento exponencial de telemetría proveniente de millones de vehículos conectados, manufactura y operaciones globales, generando silos entre unidades de negocio.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Servicios AWS utilizados</td>
+        <td><strong>Amazon S3</strong> (almacenamiento central por capas: fuente, Parquet preparado y capa semántica), <strong>AWS Glue y Glue Data Catalog</strong> (catálogo de metadatos y ETL sin servidores), <strong>Amazon Athena</strong> y <strong>Amazon QuickSight</strong> (consultas y tableros), junto con <strong>Amazon SageMaker</strong> y <strong>Amazon Bedrock</strong> para analítica predictiva e IA generativa.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Solución implementada</td>
+        <td>Migración hacia el <strong>Cloud Data Hub (CDH)</strong>, una plataforma nativa en la nube inspirada en principios de <em>data mesh</em> donde cada dominio corporativo publica productos de datos gobernados para ser consumidos por otros equipos globales.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Resultados documentados</td>
+        <td>La plataforma gestiona <strong>más de 20 petabytes (PB)</strong> de datos empresariales e ingiere un promedio de <strong>más de 100 terabytes (TB) diarios</strong>, habilitando a miles de usuarios internos (ingenieros, analistas y científicos de datos) para aprovechar datos de millones de vehículos conectados con menor fricción operativa.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Aplicabilidad al Monitor Climático</td>
+        <td>Reafirma tres decisiones transferibles a escala académica: (1) desacoplar el almacenamiento de observaciones climáticas en <strong>Amazon S3</strong> respecto al cómputo en <strong>EC2</strong>; (2) separar almacenamiento operativo (<strong>RDS/DynamoDB</strong>) del histórico analítico; y (3) priorizar servicios administrados para reducir carga de mantenimiento.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>Transparencia de fuentes:</strong> todas las métricas del caso BMW Group provienen de publicaciones oficiales de Amazon Web Services; no se incorporan porcentajes de ahorro ni cifras externas sin respaldo documental verificable.
+  </div>
+
+  <!-- ==================== PÁGINA 6: MÓDULO 4 (ARQUITECTURA Y LAB 4A EC2) ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 4 — SERVIDORES VIRTUALES (EC2) Y ALOJAMIENTO ESTÁTICO (S3)</div>
+  <h1 class="sec-title">6. Despliegue de Instancia EC2 Independiente y Sitio Estático S3</h1>
+
+  <h2 class="sub-title">6.1 Arquitectura de capas desplegada en us-east-2</h2>
+  <p>
+    En cumplimiento del Módulo 4 se desplegaron dos componentes independientes del Taller 1 (conservando intacta <code>taller1-weather-ec2</code>) bajo la etiqueta <code>Project=Taller2-AWS</code>: (1) una instancia virtual <strong>Amazon EC2</strong> (<code>taller2-weather-ec2</code>, <code>t3.micro</code>, Ubuntu en <code>us-east-2a</code>) ejecutando el contenedor <code>leobas007/colombia-weather-service:1.0</code> en el puerto 80; y (2) un bucket independiente de <strong>Amazon S3</strong> (<code>taller2-clima-web-lejabamo</code>) con alojamiento web estático que enlaza directamente a la aplicación EC2.
+  </p>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 760 130" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+        </marker>
+      </defs>
+      <rect x="8" y="34" width="112" height="58" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1.2"/>
+      <text x="64" y="57" text-anchor="middle" font-size="8.6" font-weight="700" fill="#111827">Navegador Web</text>
+      <text x="64" y="72" text-anchor="middle" font-size="7.4" fill="#4b5563">HTTP Público</text>
+
+      <rect x="155" y="18" width="195" height="90" rx="4" fill="#f9fafb" stroke="#991b1b" stroke-width="1.1"/>
+      <text x="252" y="36" text-anchor="middle" font-size="8.4" font-weight="700" fill="#991b1b">Lab 4B — Amazon S3 Estático</text>
+      <text x="252" y="52" text-anchor="middle" font-size="7.5" fill="#111827">taller2-clima-web-lejabamo</text>
+      <text x="252" y="66" text-anchor="middle" font-size="7.2" fill="#4b5563">Política acotada: s3:GetObject</text>
+      <text x="252" y="79" text-anchor="middle" font-size="7.2" fill="#4b5563">solo sobre index.html</text>
+      <text x="252" y="93" text-anchor="middle" font-size="7.1" fill="#6b7280">HTTP 200 OK (AmazonS3)</text>
+
+      <rect x="385" y="12" width="225" height="104" rx="4" fill="#f9fafb" stroke="#1f2937" stroke-width="1.1"/>
+      <rect x="385" y="12" width="225" height="22" rx="4" fill="#1f2937"/>
+      <text x="497" y="26" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Lab 4A — EC2 taller2-weather-ec2</text>
+      <text x="497" y="49" text-anchor="middle" font-size="7.5" fill="#111827">t3.micro · Ubuntu · 3.142.124.252</text>
+      <text x="497" y="63" text-anchor="middle" font-size="7.3" fill="#374151">SG: taller2-weather-sg (SSH /32, HTTP :80)</text>
+      <text x="497" y="78" text-anchor="middle" font-size="7.3" fill="#374151">Docker: weather-service-t2 (:80→:5000)</text>
+      <text x="497" y="93" text-anchor="middle" font-size="7.1" fill="#991b1b">HTTP 200 OK · /health status: ok</text>
+
+      <rect x="642" y="34" width="110" height="58" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1.2"/>
+      <text x="697" y="57" text-anchor="middle" font-size="8.4" font-weight="700" fill="#111827">Open-Meteo</text>
+      <text x="697" y="72" text-anchor="middle" font-size="7.3" fill="#4b5563">API HTTPS</text>
+
+      <line x1="120" y1="63" x2="152" y2="63" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
+      <line x1="350" y1="63" x2="382" y2="63" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
+      <line x1="610" y1="63" x2="639" y2="63" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
+    </svg>
+    <div class="caption">Figura 5. Arquitectura desplegada en el Módulo 4 integrando sitio estático en S3 y servicio dinámico contenerizado en EC2 (<code>us-east-2</code>).</div>
+  </div>
+
+  <h2 class="sub-title">6.2 Reglas de seguridad (taller2-weather-sg) y enlaces en vivo</h2>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 18%;">Componente</th>
+        <th style="width: 24%;">Regla / Control</th>
+        <th style="width: 26%;">Origen / Alcance</th>
+        <th style="width: 32%;">URL o verificación real</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">EC2 SSH (22)</td>
+        <td>TCP 22 (Administración)</td>
+        <td>IP administrativa <code>/32</code></td>
+        <td>Acceso restringido exclusivamente al equipo autorizado.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">EC2 HTTP (80)</td>
+        <td>TCP 80 → Contenedor 5000</td>
+        <td><code>0.0.0.0/0</code> (demostración)</td>
+        <td><a class="live-link" href="http://3.142.124.252/">http://3.142.124.252/</a> · <a class="live-link" href="http://3.142.124.252/health">/health</a> (<code>200 OK</code>).</td>
+      </tr>
+      <tr>
+        <td class="col-phase">S3 Estático</td>
+        <td><code>PublicReadIndexOnly</code></td>
+        <td>Solo <code>.../index.html</code></td>
+        <td><a class="live-link" href="http://taller2-clima-web-lejabamo.s3-website.us-east-2.amazonaws.com/">http://taller2-clima-web-lejabamo.s3-website.us-east-2.amazonaws.com/</a> (<code>200 OK</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M04_E01_ec2_running.png" alt="EC2 taller2-weather-ec2 en ejecución" />
+      <div class="fig-card-caption">Figura 6A (M04_E01). Instancia independiente <code>taller2-weather-ec2</code> (<code>3.142.124.252</code>) en ejecución junto a <code>taller1-weather-ec2</code> intacta.</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M04_E02_ec2_web.png" alt="Servicio web EC2 Taller 2 en vivo" />
+      <div class="fig-card-caption">Figura 6B (M04_E02). Servicio web respondiendo en vivo desde <code>http://3.142.124.252/</code> (contenedor <code>e0658347d485</code>, Gunicorn 2 workers).</div>
+    </div>
+  </div>
+
+  <!-- ==================== PÁGINA 7: LAB 4B S3 ESTÁTICO + CONTRAPRUEBA SHA-256 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 4 (CONT.) — SITIO ESTÁTICO S3 Y VERIFICACIÓN DE INTEGRIDAD</div>
+  <h1 class="sec-title">6.3 Alojamiento Web Estático S3 y Contraprueba de Actualización SHA-256</h1>
+
+  <p>
+    En el Laboratorio 4B se configuró el bucket independiente <code>taller2-clima-web-lejabamo</code> en <code>us-east-2</code> sin modificar el bucket privado del Módulo 1 ni desactivar el bloqueo público global de la cuenta. La política del bucket concede lectura exclusivamente sobre <code>index.html</code>, entregando un portal institucional responsivo con enlaces directos al servicio EC2 del Taller 2 (Figuras 7A y 7B).
+  </p>
+
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M04_E03_s3_config.png" alt="Configuración S3 Static Website Hosting" />
+      <div class="fig-card-caption">Figura 7A (M04_E03). Alojamiento de sitios web estáticos habilitado en <code>taller2-clima-web-lejabamo</code> con punto de enlace público regional.</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M04_E04_s3_web.png" alt="Sitio web estático S3 en vivo" />
+      <div class="fig-card-caption">Figura 7B (M04_E04). Portal estático responsivo servido por Amazon S3 (<code>HTTP 200 OK</code>) con enlaces interactivos hacia EC2.</div>
+    </div>
+  </div>
+
+  <h2 class="sub-title">6.4 Verificación de actualización sobre una misma clave S3 (huella SHA-256)</h2>
+  <p>
+    Como complemento técnico de integridad sobre el bucket privado del Módulo 1 (<code>taller2-clima-us-east-2-lejabamo</code>), se validó la actualización in-place de una misma clave de objeto (<code>demo/popayan_sintetico.json</code>, con datos meteorológicos sintéticos demostrativos), comprobando identidad exacta en subida/descarga y cambio de huella criptográfica tras la actualización:
+  </p>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 14%;">Versión</th>
+        <th style="width: 34%;">Contenido sintético en misma clave S3</th>
+        <th style="width: 52%;">Huella SHA-256 verificada (local = descargado)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">Inicial (v1)</td>
+        <td><code>version: 1.0</code>, <code>temperature_c: 21.5</code></td>
+        <td><code>429c9bd5ebc51a552666a6dceb9732c42d3cc1f588512eb6ac25739c3d6f4382</code></td>
+      </tr>
+      <tr>
+        <td class="col-phase">Actualizada (v2)</td>
+        <td><code>version: 2.0-updated</code>, <code>temperature_c: 22.9</code></td>
+        <td><code>5f5c7a01676d13ac725688c327fe48096c14e5632dc053a52c3da75de2b42560</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="fig-wide">
+    <img src="../evidencias/publicables/M01_E03_s3_update_sha256.png" alt="Contraprueba SHA-256 sobre misma clave S3" />
+    <div class="caption">Figura 8 (M01_E03). Evidencia en AWS CloudShell de carga, descarga, sobrescritura de la misma clave <code>demo/popayan_sintetico.json</code> y comparación <code>sha256sum</code> / <code>diff</code>.</div>
+  </div>
+
+  <!-- ==================== PÁGINA 8: MÓDULO 7 — SEGURIDAD IAM ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 7 — SEGURIDAD EN LA NUBE Y AWS IAM</div>
+  <h1 class="sec-title">7. Responsabilidad Compartida, IAM y Validación de Mínimo Privilegio</h1>
+
+  <h2 class="sub-title">7.1 Modelo de responsabilidad compartida e identidades IAM</h2>
+  <p>
+    Bajo el <strong>Modelo de Responsabilidad Compartida</strong>, AWS asegura la infraestructura física, red base y virtualización (<em>seguridad de la nube</em>), mientras el cliente gestiona sus datos, cifrado, parches del SO invitado en EC2, reglas de red y control de accesos en <strong>AWS IAM</strong> (<em>seguridad en la nube</em>). Las mejores prácticas exigen proteger la cuenta raíz con <strong>MFA</strong> y no usarla en operaciones rutinarias, organizar usuarios en <strong>grupos</strong>, emplear <strong>roles con credenciales temporales (STS)</strong> en lugar de llaves estáticas permanentes y aplicar el <strong>principio de mínimo privilegio</strong>.
+  </p>
+
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Dimensión</th>
+        <th style="width: 39%;">AWS IAM (Identidad y APIs)</th>
+        <th style="width: 39%;">Security Groups (Red en VPC)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">Capa que protege</td>
+        <td>Autorización de llamadas a APIs y acceso a recursos AWS.</td>
+        <td>Tráfico de red TCP/UDP/ICMP hacia/desde interfaces ENI/EC2.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Evaluación de reglas</td>
+        <td><code>Allow</code>, denegación implícita y <code>Deny</code> explícito (prevalece).</td>
+        <td>Solo reglas <code>Allow</code> con estado; el resto queda bloqueado.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Ejemplo en Taller 2</td>
+        <td><code>Taller2WeatherReadOnlyRole</code> solo lee <code>demo/*</code> en S3.</td>
+        <td><code>taller2-weather-sg</code> limita SSH a <code>/32</code> y abre HTTP <code>80</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">7.2 Política de mínimo privilegio y matriz de simulación (IAM Policy Simulator)</h2>
+  <p>
+    Se creó el rol <code>Taller2WeatherReadOnlyRole</code> (entidad de confianza <code>ec2.amazonaws.com</code>, etiqueta <code>Project=Taller2-AWS</code>) con la política personalizada <code>Taller2WeatherReadOnlyPolicy</code>, autorizando únicamente <code>s3:GetObject</code> y <code>s3:ListBucket</code> sobre el prefijo <code>demo/*</code> de <code>taller2-clima-us-east-2-lejabamo</code>. La validación se ejecutó mediante <code>aws iam simulate-principal-policy</code> en contexto regional <code>us-east-2</code> (sin realizar operaciones destructivas reales):
+  </p>
+
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 8%;">Caso</th>
+        <th style="width: 18%;">Acción simulada</th>
+        <th style="width: 44%;">Recurso objetivo (ARN)</th>
+        <th style="width: 15%;">Esperado</th>
+        <th style="width: 15%;">Resultado real</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">SIM 1</td>
+        <td><code>s3:GetObject</code></td>
+        <td><code>arn:aws:s3:::taller2-clima-us-east-2-lejabamo/demo/popayan_sintetico.json</code></td>
+        <td>ALLOW</td>
+        <td><strong><code>allowed</code></strong></td>
+      </tr>
+      <tr>
+        <td class="col-phase">SIM 2</td>
+        <td><code>s3:PutObject</code></td>
+        <td><code>arn:aws:s3:::taller2-clima-us-east-2-lejabamo/demo/popayan_sintetico.json</code></td>
+        <td>DENY</td>
+        <td><strong><code>implicitDeny</code></strong></td>
+      </tr>
+      <tr>
+        <td class="col-phase">SIM 3</td>
+        <td><code>s3:DeleteObject</code></td>
+        <td><code>arn:aws:s3:::taller2-clima-us-east-2-lejabamo/demo/popayan_sintetico.json</code></td>
+        <td>DENY</td>
+        <td><strong><code>implicitDeny</code></strong></td>
+      </tr>
+      <tr>
+        <td class="col-phase">SIM 4</td>
+        <td><code>s3:GetObject</code></td>
+        <td><code>arn:aws:s3:::taller2-clima-web-lejabamo/index.html</code> (ajeno)</td>
+        <td>DENY</td>
+        <td><strong><code>implicitDeny</code></strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M07_E01_iam_role.png" alt="Rol IAM Taller2WeatherReadOnlyRole" />
+      <div class="fig-card-caption">Figura 9A (M07_E01). Rol <code>Taller2WeatherReadOnlyRole</code> en consola IAM con política personalizada adjunta (ID de cuenta oculto).</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M07_E02_policy_validation.png" alt="Validación IAM Policy Simulator" />
+      <div class="fig-card-caption">Figura 9B (M07_E02). Simulación de los 4 casos mediante <code>aws iam simulate-principal-policy</code> (1 <code>allowed</code> y 3 <code>implicitDeny</code>).</div>
+    </div>
+  </div>
+
+  <!-- ==================== PÁGINA 9: MÓDULO 10 — FUNDAMENTACIÓN Y DIAGRAMA ER ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 10 — BASES DE DATOS RELACIONALES Y NOSQL EN AWS</div>
+  <h1 class="sec-title">8. Fundamentación SQL vs. NoSQL, Modelo Relacional y DynamoDB</h1>
+
+  <h2 class="sub-title">8.1 Comparación técnica y económica (RDS, DynamoDB y Redshift)</h2>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 15%;">Servicio</th>
+        <th style="width: 18%;">Modelo / Motor</th>
+        <th style="width: 24%;">Consistencia y disponibilidad</th>
+        <th style="width: 21%;">Escalabilidad</th>
+        <th style="width: 22%;">Perfil económico</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">Amazon RDS</td>
+        <td>Relacional SQL (PostgreSQL 18.3)</td>
+        <td>Transacciones <strong>ACID</strong>; alta disponibilidad opcional Multi-AZ.</td>
+        <td>Vertical (clase de instancia) y réplicas de lectura.</td>
+        <td>Pago por hora encendida (<code>db.t4g.micro</code> ~$0.016/h) + almacenamiento <code>gp3</code>.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">DynamoDB</td>
+        <td>NoSQL clave-valor / documental (<code>PK</code>/<code>SK</code>)</td>
+        <td>Lecturas eventuales o fuertemente consistentes; replicación multi-AZ automática.</td>
+        <td>Horizontal automática sin servidores (<em>On-Demand</em>).</td>
+        <td>Pago por solicitud (WRU/RRU) y GB; ~$0.00 en pruebas académicas.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Redshift</td>
+        <td>Analítico columnar OLAP (MPP)</td>
+        <td>Optimizado para agregaciones masivas (petabytes).</td>
+        <td>Horizontal por nodos o Serverless (RPU).</td>
+        <td>Costo horario elevado; <em>solo estudiado, no desplegado</em>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">8.2 Dos escenarios de decisión sobre el Monitor Climático de Colombia</h2>
+  <ul>
+    <li><strong>Escenario 1 — Maestro geográfico, trazabilidad de fuentes y reportes agregados (SQL — Amazon RDS PostgreSQL):</strong> requiere integridad referencial entre <code>ciudades</code>, <code>fuentes_datos</code> y <code>observaciones_climaticas</code>, unicidad compuesta para evitar duplicados y consultas analíticas con <code>JOIN</code>, <code>GROUP BY</code> y filtros por rango de fechas.</li>
+    <li><strong>Escenario 2 — Ingesta frecuente de lecturas y consulta inmediata por ciudad/fecha (NoSQL — Amazon DynamoDB):</strong> modela <code>PK = CIUDAD#&lt;NOMBRE&gt;</code> y <code>SK = FECHA#&lt;YYYY-MM-DD&gt;</code> para resolver consultas en una sola partición mediante <code>Query</code> (sin <code>Scan</code>), con escritura condicional atómica y costo proporcional al uso real.</li>
+  </ul>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 760 175" width="100%" height="158" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+        </marker>
+      </defs>
+      <!-- Left: Relational ER (3 tables) -->
+      <rect x="6" y="6" width="510" height="162" rx="4" fill="#f9fafb" stroke="#9ca3af" stroke-width="1"/>
+      <rect x="6" y="6" width="510" height="22" rx="4" fill="#1f2937"/>
+      <text x="261" y="21" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">Modelo Relacional Normalizado — Amazon RDS PostgreSQL 18.3 (clima_colombia)</text>
+
+      <!-- ciudades -->
+      <rect x="16" y="40" width="136" height="114" rx="3" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+      <rect x="16" y="40" width="136" height="19" rx="2" fill="#e9ecef"/>
+      <text x="84" y="53" text-anchor="middle" font-size="8" font-weight="700" fill="#111827">ciudades</text>
+      <text x="23" y="72" font-size="7.2" fill="#991b1b" font-weight="700">PK ciudad_id</text>
+      <text x="23" y="85" font-size="7.1" fill="#374151">UQ codigo (VARCHAR)</text>
+      <text x="23" y="98" font-size="7.1" fill="#374151">nombre, departamento</text>
+      <text x="23" y="111" font-size="7.1" fill="#374151">latitud, longitud</text>
+      <text x="23" y="124" font-size="7.1" fill="#374151">altitud_m (CHECK >=0)</text>
+
+      <!-- observaciones_climaticas -->
+      <rect x="176" y="36" width="174" height="122" rx="3" fill="#ffffff" stroke="#991b1b" stroke-width="1.2"/>
+      <rect x="176" y="36" width="174" height="19" rx="2" fill="#991b1b"/>
+      <text x="263" y="49" text-anchor="middle" font-size="7.8" font-weight="700" fill="#ffffff">observaciones_climaticas</text>
+      <text x="183" y="68" font-size="7.1" fill="#991b1b" font-weight="700">PK observacion_id</text>
+      <text x="183" y="80" font-size="7.1" fill="#111827">FK ciudad_id, FK fuente_id</text>
+      <text x="183" y="92" font-size="7.1" fill="#374151">fecha_observacion (IDX)</text>
+      <text x="183" y="104" font-size="7.1" fill="#374151">temp_min_c, avg, max (CHK)</text>
+      <text x="183" y="116" font-size="7.1" fill="#374151">precipitacion_mm, hum, viento</text>
+      <text x="183" y="129" font-size="6.8" fill="#6b7280">UQ(ciudad_id, fecha, fuente_id)</text>
+      <text x="183" y="142" font-size="6.8" fill="#6b7280">IDX: idx_obs_ciudad_fecha</text>
+
+      <!-- fuentes_datos -->
+      <rect x="374" y="40" width="132" height="114" rx="3" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+      <rect x="374" y="40" width="132" height="19" rx="2" fill="#e9ecef"/>
+      <text x="440" y="53" text-anchor="middle" font-size="8" font-weight="700" fill="#111827">fuentes_datos</text>
+      <text x="381" y="72" font-size="7.2" fill="#991b1b" font-weight="700">PK fuente_id</text>
+      <text x="381" y="85" font-size="7.1" fill="#374151">UQ codigo</text>
+      <text x="381" y="98" font-size="7.1" fill="#374151">nombre, tipo (CHK)</text>
+      <text x="381" y="111" font-size="7.1" fill="#374151">url_referencia</text>
+      <text x="381" y="124" font-size="7.1" fill="#374151">creado_en</text>
+
+      <line x1="152" y1="92" x2="173" y2="92" stroke="#374151" stroke-width="1.1" marker-end="url(#arr10)"/>
+      <text x="163" y="86" text-anchor="middle" font-size="7" fill="#374151">1:N</text>
+      <line x1="374" y1="92" x2="353" y2="92" stroke="#374151" stroke-width="1.1" marker-end="url(#arr10)"/>
+      <text x="363" y="86" text-anchor="middle" font-size="7" fill="#374151">1:N</text>
+
+      <!-- Right: DynamoDB NoSQL -->
+      <rect x="530" y="6" width="224" height="162" rx="4" fill="#f9fafb" stroke="#9ca3af" stroke-width="1"/>
+      <rect x="530" y="6" width="224" height="22" rx="4" fill="#991b1b"/>
+      <text x="642" y="21" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Modelo NoSQL — DynamoDB</text>
+      <text x="542" y="45" font-size="7.6" font-weight="700" fill="#111827">taller2-clima-observaciones</text>
+      <text x="542" y="60" font-size="7.3" fill="#991b1b" font-weight="700">PK (HASH): CIUDAD#POPAYAN</text>
+      <text x="542" y="74" font-size="7.3" fill="#991b1b" font-weight="700">SK (RANGE): FECHA#2026-12-23</text>
+      <line x1="540" y1="83" x2="742" y2="83" stroke="#d1d5db" stroke-width="0.9"/>
+      <text x="542" y="98" font-size="7.2" fill="#374151">• temperatura_c (N)</text>
+      <text x="542" y="111" font-size="7.2" fill="#374151">• humedad_pct (N), condicion (S)</text>
+      <text x="542" y="124" font-size="7.2" fill="#374151">• fuente (S), fecha_actualizacion</text>
+      <text x="542" y="142" font-size="7" fill="#4b5563">Modo: PAY_PER_REQUEST (On-Demand)</text>
+      <text x="542" y="155" font-size="7" fill="#4b5563">Acceso: Query PK + SK BETWEEN</text>
+    </svg>
+    <div class="caption">Figura 10. Diagrama Entidad-Relación normalizado (RDS PostgreSQL) y estructura de particionamiento clave-ordenamiento (DynamoDB) para el Monitor Climático.</div>
+  </div>
+
+  <!-- ==================== PÁGINA 10: LAB 10A — RDS PRIVADO Y MODELO RELACIONAL ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 10 — LABORATORIO 10A: AMAZON RDS POSTGRESQL PRIVADO</div>
+  <h1 class="sec-title">8.3 Aprovisionamiento Privado, Conectividad VPC y Esquema SQL</h1>
+
+  <p>
+    Se aprovisionó la instancia <code>taller2-clima-pg</code> (<strong>PostgreSQL 18.3</strong>, clase <code>db.t4g.micro</code>, <strong>Single-AZ</strong> en <code>us-east-2b</code>, 20&nbsp;GiB <code>gp3</code>, <code>PubliclyAccessible=false</code>, retención de backups en 0 días, etiqueta <code>Project=Taller2-AWS</code>). El acceso de red se restringió mediante el grupo exclusivo <code>taller2-rds-sg</code> permitiendo <strong>TCP 5432 únicamente desde el grupo de seguridad de la instancia EC2 del Taller 2</strong> (<code>taller2-weather-sg</code>), sin ninguna exposición a Internet (Figuras 11A y 11B).
+  </p>
+
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M10_E01_rds.png" alt="Instancia RDS taller2-clima-pg Disponible" />
+      <div class="fig-card-caption">Figura 11A (M10_E01). Instancia RDS <code>taller2-clima-pg</code> (PostgreSQL, <code>db.t4g.micro</code>, Single-AZ, puerta de enlace a Internet desactivada).</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M10_E02_conectividad_privada.png" alt="Regla privada SG taller2-rds-sg" />
+      <div class="fig-card-caption">Figura 11B (M10_E02). Grupo <code>taller2-rds-sg</code> permitiendo PostgreSQL (5432) únicamente desde <code>taller2-weather-sg</code> (IDs internos ocultos).</div>
+    </div>
+  </div>
+
+  <h2 class="sub-title">8.4 Verificación del modelo relacional normalizado (<code>schema_and_queries.sql</code>)</h2>
+  <p>
+    Desde <code>taller2-weather-ec2</code> vía <code>psql</code> se ejecutó <code>schema_and_queries.sql</code> cargando <strong>28 pronósticos diarios reales</strong> (23 al 29 de diciembre de 2026) obtenidos de Open-Meteo (4 ciudades colombianas × 7 días: Popayán, Santiago de Cali, Bogotá D.C. y Medellín). Conforme a rigor temporal, los valores instantáneos actuales (humedad y viento del 23/12/2026) se distinguen de los pronósticos diarios futuros (<code>NULL</code> en días posteriores en la versión revisada del script). La Figura 12 confirma la creación de las tres tablas, claves primarias/foráneas, restricciones <code>CHECK</code>/<code>UNIQUE</code> e índices.
+  </p>
+
+  <div class="fig-wide">
+    <img src="../evidencias/publicables/M10_E03_modelo_relacional.png" alt="Esquema relacional psql" />
+    <div class="caption">Figura 12 (M10_E03). Inspección del modelo relacional en PostgreSQL 18.3 (<code>\dt</code> y <code>\d</code> sobre <code>fuentes_datos</code>, <code>ciudades</code> y <code>observaciones_climaticas</code>).</div>
+  </div>
+
+  <!-- ==================== PÁGINA 11: LAB 10A — CONSULTAS SQL, EXPLAIN Y PERSISTENCIA ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 10 — LABORATORIO 10A (CONT.): CONSULTAS, EXPLAIN Y PERSISTENCIA</div>
+  <h1 class="sec-title">8.5 Resultados SQL, Plan de Ejecución y Reconexión de Persistencia</h1>
+
+  <p>
+    Se ejecutaron operaciones <code>SELECT</code>, una modificación demostrativa mediante <code>UPDATE</code> (incrementando en 0,1&nbsp;mm la precipitación pronosticada de Popayán del 2026-12-23, de 1,2 a 1,3&nbsp;mm), agregaciones con <code>JOIN</code> + <code>GROUP BY</code> (temperatura promedio de pronóstico semanal por ciudad: Santiago de Cali <strong>24,47&nbsp;°C</strong>, Medellín <strong>23,60&nbsp;°C</strong>, Popayán <strong>20,31&nbsp;°C</strong> y Bogotá D.C. <strong>16,63&nbsp;°C</strong>), filtrado por rango de fechas (2026-12-23 a 2026-12-26), análisis del plan de ejecución con <code>EXPLAIN</code> —que empleó <code>Bitmap Index Scan on idx_obs_fecha</code> y <code>Hash Join</code>— y prueba de control de duplicados (rechazada por <code>uq_obs_ciudad_fecha_fuente</code>). Adicionalmente, se generó respaldo lógico <code>pg_dump</code> (SHA-256 verificado) restaurado en un contenedor PostgreSQL 18 local aislado confirmando 1 fuente, 4 ciudades y 28 registros idénticos.
+  </p>
+
+  <div class="fig-wide">
+    <img src="../evidencias/publicables/M10_E04_consultas_sql.png" alt="Consultas SQL, EXPLAIN y prueba UNIQUE" />
+    <div class="caption">Figura 13A (M10_E04). Resultados de <code>JOIN + GROUP BY</code>, consulta por rango de fechas, plan <code>EXPLAIN</code> (<code>Bitmap Index Scan on idx_obs_fecha</code>) y rechazo de duplicado por restricción <code>UNIQUE</code>.</div>
+  </div>
+
+  <div class="fig-wide">
+    <img src="../evidencias/publicables/M10_E05_persistencia.png" alt="Validación de persistencia por reconexión" />
+    <div class="caption">Figura 13B (M10_E05). Reconexión independiente a <code>clima_colombia</code> confirmando persistencia de 1 fuente, 4 ciudades, 28 observaciones y el registro actualizado de Popayán (<code>1.3 mm</code>).</div>
+  </div>
+
+  <!-- ==================== PÁGINA 12: LAB 10B — DYNAMODB Y COMPARACIÓN CRÍTICA ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 10 — LABORATORIO 10B: AMAZON DYNAMODB (NOSQL)</div>
+  <h1 class="sec-title">8.6 Tabla On-Demand, Operaciones NoSQL y Comparación frente a RDS</h1>
+
+  <p>
+    Se creó la tabla independiente <code>taller2-clima-observaciones</code> en <code>us-east-2</code> en modo <strong>Bajo demanda (<code>PAY_PER_REQUEST</code>)</strong> con clave de partición <code>PK</code> y clave de ordenamiento <code>SK</code> (etiqueta <code>Project=Taller2-AWS</code>). Se ejecutaron <code>PutItem</code> (4 ítems para Popayán y Cali), <code>GetItem</code>, <code>UpdateItem</code> (actualizando temperatura de Popayán de 21,4 a 22,6&nbsp;°C), control de duplicados mediante escritura condicional (<code>attribute_not_exists(PK) AND attribute_not_exists(SK)</code> → <code>ConditionalCheckFailedException</code>) y consulta eficiente <code>Query</code> por ciudad y rango de fechas (<code>Count: 3</code>, <code>ScannedCount: 3</code>, evitando <code>Scan</code>).
+  </p>
+
+  <div class="fig-wide">
+    <img src="../evidencias/publicables/M10_E06_dynamodb.png" alt="Tabla DynamoDB activa" />
+    <div class="caption">Figura 14A (M10_E06). Tabla <code>taller2-clima-observaciones</code> activa en modo Bajo demanda con claves <code>PK</code> y <code>SK</code> (ID de cuenta oculto en ARN).</div>
+  </div>
+
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M10_E07_operaciones_nosql.png" alt="Operaciones PutItem, GetItem, UpdateItem y ConditionalCheck" />
+      <div class="fig-card-caption">Figura 14B (M10_E07). Ejecución de <code>PutItem</code>, <code>GetItem</code>, <code>UpdateItem</code> y bloqueo de duplicado (<code>ConditionalCheckFailedException</code>).</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M10_E08_query_ciudad_fecha.png" alt="Query por ciudad y fecha sin Scan" />
+      <div class="fig-card-caption">Figura 14C (M10_E08). <code>Query</code> por <code>CIUDAD#POPAYAN</code> y rango temporal (<code>Count: 3</code>, sin <code>Scan</code>) más verificación de persistencia para Cali.</div>
+    </div>
+  </div>
+
+  <p>
+    <strong>Comparación crítica frente a PostgreSQL:</strong> mientras RDS PostgreSQL permitió consultas ad-hoc (<code>JOIN</code>, <code>GROUP BY</code>, promedios multi-ciudad) y reglas de integridad relacional declarativas a cambio de mantener una instancia activa con costo horario, DynamoDB eliminó la gestión de servidores y respondió consultas por clave/rango en una única partición con costo cercano a cero, pero exige diseñar anticipadamente los patrones de acceso en <code>PK</code>/<code>SK</code> para evitar recorridos costosos (<code>Scan</code>).
+  </p>
+
+  <!-- ==================== PÁGINA 13: MÓDULO 12 — CLOUDFORMATION (IAC) ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 12 — AUTOMATIZACIÓN DE DESPLIEGUES (CLOUDFORMATION)</div>
+  <h1 class="sec-title">9. Infraestructura como Código y Ciclo de Vida CloudFormation</h1>
+
+  <h2 class="sub-title">9.1 Plantilla declarativa YAML (<code>taller2-stack.yaml</code>) y validación</h2>
+  <p>
+    En el Laboratorio 12A se desarrolló la plantilla reproducible <code>infraestructura/cloudformation/taller2-stack.yaml</code> (<code>AWSTemplateFormatVersion: '2010-09-09'</code>) con secciones <code>Parameters</code> (<code>BucketNamePrefix</code>, <code>RetentionDays</code>, <code>EnvironmentTag</code>), <code>Resources</code> (bucket S3 privado independiente con cifrado SSE-S3, bloqueo total de acceso público, política de ciclo de vida parametrizada y etiqueta <code>Project=Taller2-AWS</code>) y <code>Outputs</code>, sin incluir ningún recurso existente de otros módulos.
+  </p>
+
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M12_E01_plantilla_cfn.png" alt="Plantilla CloudFormation YAML" />
+      <div class="fig-card-caption">Figura 16A (M12_E01). Plantilla declarativa <code>taller2-stack.yaml</code> con parámetros, bucket S3 privado cifrado, ciclo de vida y salidas.</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M12_E02_cfn_validate.png" alt="Validación CloudFormation" />
+      <div class="fig-card-caption">Figura 16B (M12_E02). Validación sintáctica y estructural exitosa mediante <code>aws cloudformation validate-template</code> y lanzamiento del stack.</div>
+    </div>
+  </div>
+
+  <h2 class="sub-title">9.2 Aprovisionamiento (<code>CREATE_COMPLETE</code>) e inspección de recursos y salidas</h2>
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M12_E03_create_complete.png" alt="Stack CREATE_COMPLETE" />
+      <div class="fig-card-caption">Figura 16C (M12_E03). Stack <code>taller2-cfn-demo</code> en estado <code>CREATE_COMPLETE</code> en <code>us-east-2</code> (ID de cuenta oculto en ARN).</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M12_E04_recursos_outputs.png" alt="Outputs CloudFormation" />
+      <div class="fig-card-caption">Figura 16D (M12_E04). Salidas verificadas: <code>taller2-cfn-clima-archivo-us-east-2-lejabamo</code>, <code>RetentionDays=30</code> y <code>Lab-M12</code>.</div>
+    </div>
+  </div>
+
+  <!-- ==================== PÁGINA 14: CLOUDFORMATION UPDATE/DELETE + COMPARACIÓN ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 12 (CONT.) — ACTUALIZACIÓN, ELIMINACIÓN Y COMPARACIÓN ARQUITECTÓNICA</div>
+  <h1 class="sec-title">9.3 Actualización Controlada, Eliminación y Comparación Técnica</h1>
+
+  <p>
+    Posteriormente se ejecutó una modificación controlada sobre el stack activo cambiando los parámetros a <code>RetentionDays=45</code> y <code>EnvironmentTag=Lab-M12-Updated</code>, alcanzando <code>UPDATE_COMPLETE</code> con registro completo de eventos. Finalmente se ejecutó <code>delete-stack</code> exclusivamente sobre <code>taller2-cfn-demo</code>, confirmando <code>DELETE_COMPLETE</code> sin dejar recursos huérfanos (Figuras 17A y 17B).
+  </p>
+
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M12_E05_update_complete.png" alt="Stack UPDATE_COMPLETE" />
+      <div class="fig-card-caption">Figura 17A (M12_E05). Actualización controlada a <code>UPDATE_COMPLETE</code> verificando <code>ConfiguredRetentionDays: 45</code> y eventos del stack.</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M12_E06_delete_complete.png" alt="Stack DELETE_COMPLETE" />
+      <div class="fig-card-caption">Figura 17B (M12_E06). Eliminación controlada exclusiva de <code>taller2-cfn-demo</code> confirmada en estado <code>DELETE_COMPLETE</code>.</div>
+    </div>
+  </div>
+
+  <h2 class="sub-title">9.4 Comparación arquitectónica: EC2 directo vs. Elastic Beanstalk vs. CloudFormation</h2>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 17%;">Dimensión</th>
+        <th style="width: 27%;">EC2 directo (IaaS)</th>
+        <th style="width: 28%;">Elastic Beanstalk (PaaS)</th>
+        <th style="width: 28%;">CloudFormation (IaC)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="col-phase">Nivel de abstracción</td><td>Bajo: servidor virtual con control completo del SO.</td><td>Medio-alto: abstrae runtime, parches y despliegues de aplicación.</td><td>Transversal: define y orquesta declarativamente cualquier recurso AWS.</td></tr>
+      <tr><td class="col-phase">Responsabilidad operativa</td><td>Instalación manual de SO, Docker, parches y monitoreo.</td><td>AWS gestiona plataforma, salud del entorno y versiones de código.</td><td>Equipo versiona plantilla YAML; AWS resuelve dependencias y cambios.</td></tr>
+      <tr><td class="col-phase">Aprovisionamiento</td><td>Manual o imperativo vía SSH / <em>User Data</em>.</td><td>Automatizado a partir de paquetes versionados (ZIP/Docker).</td><td>Declarativo por <em>stack</em> con validación previa y limpieza atómica.</td></tr>
+      <tr><td class="col-phase">Escalabilidad y control</td><td>Control total; escalado manual salvo Auto Scaling explícito.</td><td>Integrada (<em>Single Instance</em> o <em>Load Balanced</em>); menor control directo.</td><td>Define reglas exactas de EC2, IAM, S3, RDS y entornos Beanstalk.</td></tr>
+      <tr><td class="col-phase">Reproducibilidad y costos</td><td>Media; pago por EC2, EBS e IPv4 pública.</td><td>Alta por versiones y <em>rollback</em>; sin cargo adicional sobre recursos subyacentes.</td><td>Muy alta entre cuentas/entornos; sin cargo adicional para recursos AWS.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Complementariedad:</strong> CloudFormation no sustituye ni compite con EC2 o Elastic Beanstalk; actúa como la capa de infraestructura como código que permite aprovisionar y mantener de manera reproducible tanto instancias EC2 directas como entornos completos de Elastic Beanstalk y servicios asociados.
+  </p>
+
+  <!-- ==================== PÁGINA 15: LAB 12B — ELASTIC BEANSTALK ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 12 — LABORATORIO 12B: AWS ELASTIC BEANSTALK</div>
+  <h1 class="sec-title">9.5 Despliegue Administrado Single Instance (v1.0, v1.1 y Rollback)</h1>
+
+  <p>
+    Previa verificación de compatibilidad con el AWS Free Plan en <code>us-east-2</code>, se desplegó la aplicación ligera Python/Flask <code>taller2-clima-eb</code> en el entorno independiente <code>taller2-clima-eb-env</code> sobre <strong>Python 3.12 / Amazon Linux 2023</strong> en modo <strong><code>SingleInstance</code></strong> con <code>t3.micro</code>, sin Load Balancer ni NAT Gateway y con etiqueta <code>Project=Taller2-AWS</code>. Los paquetes <code>eb-v10.zip</code> y <code>eb-v11.zip</code> se alojaron en S3, verificando estado <code>Green / Ready</code> y acceso HTTP público en <a class="live-link" href="http://taller2-clima-eb-env.eba-uipwirg3.us-east-2.elasticbeanstalk.com/">http://taller2-clima-eb-env.eba-uipwirg3.us-east-2.elasticbeanstalk.com/</a> (Figuras 18A y 18B).
+  </p>
+
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M12_E07_eb_app.png" alt="Aplicación Elastic Beanstalk" />
+      <div class="fig-card-caption">Figura 18A (M12_E07). Aplicación <code>taller2-clima-eb</code> con versiones registradas <code>v1.0</code> y <code>v1.1</code> en consola de Elastic Beanstalk.</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M12_E08_eb_entorno.png" alt="Entorno Elastic Beanstalk Ready" />
+      <div class="fig-card-caption">Figura 18B (M12_E08). Entorno <code>taller2-clima-eb-env</code> (<code>SingleInstance</code>, <code>t3.micro</code>) en estado saludable (<code>Ok</code>) con CNAME público.</div>
+    </div>
+  </div>
+
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M12_E09_eb_operativa.png" alt="Verificación v1.0 operativa" />
+      <div class="fig-card-caption">Figura 19A (M12_E09). Verificación HTTP inicial de <code>v1.0</code> en <code>/</code> y <code>/health</code> (<code>status: ok</code>, <code>version: 1.0</code>).</div>
+    </div>
+    <div class="fig-card">
+      <img src="../evidencias/publicables/M12_E10_eb_v11.png" alt="Actualización v1.1 verificada" />
+      <div class="fig-card-caption">Figura 19B (M12_E10). Actualización controlada a <code>v1.1</code> (~24&nbsp;s) confirmada vía HTTP (<code>version: 1.1</code>).</div>
+    </div>
+  </div>
+
+  <!-- ==================== PÁGINA 16: EB ROLLBACK + AUDITORÍA DE CRÉDITOS ($100 -> $140) ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">MÓDULO 12 (CONT.) — ROLLBACK, LOGS Y AUDITORÍA DE CRÉDITOS</div>
+  <h1 class="sec-title">9.6 Rollback Controlado, Eventos y Desglose Real de Créditos AWS</h1>
+
+  <p>
+    Tras verificar la versión <code>v1.1</code>, se ejecutó un <strong>rollback controlado</strong> hacia <code>v1.0</code> mediante <code>update-environment --version-label v1.0</code> (~25&nbsp;s), confirmando la restauración de <code>"version": "1.0"</code> en <code>/health</code> y el registro completo de eventos de despliegue en Elastic Beanstalk (Figura 20A).
+  </p>
+
+  <div class="fig-wide">
+    <img src="../evidencias/publicables/M12_E11_eb_logs.png" alt="Rollback v1.0 y eventos Elastic Beanstalk" />
+    <div class="caption">Figura 20A (M12_E11). Verificación de rollback a <code>v1.0</code> y auditoría de eventos (<code>describe-events</code>) del entorno <code>taller2-clima-eb-env</code>.</div>
+  </div>
+
+  <h2 class="sub-title">10. Control de costos y desglose verificado de créditos ($100 → $140 USD)</h2>
+  <p>
+    Al auditar el detalle oficial de <strong>Facturación → Créditos</strong> (Figura 20B), se verificó el origen exacto del incremento de saldo de $100.00 a <strong>$140.00&nbsp;USD</strong>: AWS otorgó automáticamente dos créditos promocionales adicionales de $20.00&nbsp;USD por las actividades <em>Explore AWS</em> al crear la primera base de datos RDS y la primera tabla DynamoDB. Se aclara que un importe a pagar de $0.00&nbsp;USD no implica ausencia de consumo horario de EC2/RDS/EB, ya que AWS actualiza los estimados cada ~24 horas y liquida los totales contra créditos al cierre mensual.
+  </p>
+
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 44%;">Concepto de crédito / facturación (AWS Free Plan)</th>
+        <th style="width: 18%;">Emitido</th>
+        <th style="width: 19%;">Consumido reportado</th>
+        <th style="width: 19%;">Saldo disponible</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Crédito inicial:</strong> <code>AWS Free Tier</code> (vigencia 23/12/2027)</td><td>$100.00 USD</td><td>$0.00 USD</td><td>$100.00 USD</td></tr>
+      <tr><td><strong>Crédito adicional 1:</strong> <code>Explore AWS: Create an Aurora or RDS database</code></td><td>$20.00 USD</td><td>$0.00 USD</td><td>$20.00 USD</td></tr>
+      <tr><td><strong>Crédito adicional 2:</strong> <code>Explore AWS: Create your first Amazon DynamoDB table</code></td><td>$20.00 USD</td><td>$0.00 USD</td><td>$20.00 USD</td></tr>
+      <tr><td><strong>Total consolidado (costo neto a pagar: $0.00 USD)</strong></td><td><strong>$140.00 USD</strong></td><td><strong>$0.00 USD*</strong></td><td><strong>$140.00 USD</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="fig-wide">
+    <img src="../evidencias/publicables/M12_E12_costos_creditos.png" alt="Detalle oficial de créditos AWS Billing" />
+    <div class="caption">Figura 20B (M12_E12). Detalle oficial en AWS Billing → Créditos mostrando los tres créditos activos ($100 + $20 + $20 = $140.00 USD) y costo neto $0.00 USD.</div>
+  </div>
+
+  <!-- ==================== PÁGINA 17: ARQUITECTURA INTEGRADA VS LABORATORIOS INDEPENDIENTES ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">ARQUITECTURA CONSOLIDADA — INTEGRACIÓN REAL Y AISLAMIENTO DE LABORATORIOS</div>
+  <h1 class="sec-title">10. Arquitectura Integrada y Diferenciación de Recursos</h1>
+
+  <p>
+    Con el propósito de mantener rigor técnico y no representar integraciones inexistentes, la Figura 21 separa explícitamente los componentes que operan <strong>efectivamente conectados</strong> en <code>us-east-2</code> de los <strong>laboratorios independientes</strong> ejecutados para validar servicios administrados específicos y de la infraestructura protegida del Taller 1.
+  </p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura integrada y laboratorios independientes del Taller 2">
+      <defs>
+        <marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+        </marker>
+      </defs>
+      <!-- Zona Integrada -->
+      <rect x="6" y="6" width="748" height="108" rx="6" fill="#f9fafb" stroke="#991b1b" stroke-width="1.3"/>
+      <text x="16" y="21" font-size="8.2" font-weight="700" fill="#991b1b">A. COMPONENTES EFECTIVAMENTE INTEGRADOS EN VIVO (us-east-2 · Project=Taller2-AWS)</text>
+
+      <rect x="18" y="34" width="128" height="66" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1.1"/>
+      <text x="82" y="51" text-anchor="middle" font-size="8" font-weight="700" fill="#111827">S3 Sitio Estático</text>
+      <text x="82" y="64" text-anchor="middle" font-size="7" fill="#374151">taller2-clima-web-lejabamo</text>
+      <text x="82" y="76" text-anchor="middle" font-size="6.8" fill="#4b5563">Portal HTML (HTTP 200)</text>
+      <text x="82" y="88" text-anchor="middle" font-size="6.8" fill="#991b1b">Enlaza a EC2 Taller 2</text>
+
+      <rect x="186" y="34" width="176" height="66" rx="4" fill="#ffffff" stroke="#991b1b" stroke-width="1.3"/>
+      <text x="274" y="51" text-anchor="middle" font-size="8" font-weight="700" fill="#111827">EC2 Taller 2 (Lab 4A)</text>
+      <text x="274" y="64" text-anchor="middle" font-size="7" fill="#374151">taller2-weather-ec2 · 3.142.124.252</text>
+      <text x="274" y="76" text-anchor="middle" font-size="6.8" fill="#4b5563">Docker Flask/Gunicorn (:80→:5000)</text>
+      <text x="274" y="88" text-anchor="middle" font-size="6.8" fill="#991b1b">SG: taller2-weather-sg (SSH /32)</text>
+
+      <rect x="404" y="34" width="150" height="66" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1.1"/>
+      <text x="479" y="51" text-anchor="middle" font-size="8" font-weight="700" fill="#111827">Open-Meteo API</text>
+      <text x="479" y="64" text-anchor="middle" font-size="7" fill="#374151">Fuente externa HTTPS</text>
+      <text x="479" y="76" text-anchor="middle" font-size="6.8" fill="#4b5563">Pronósticos 7 días (4 ciudades)</text>
+      <text x="479" y="88" text-anchor="middle" font-size="6.8" fill="#4b5563">28 registros estructurados</text>
+
+      <rect x="590" y="34" width="152" height="66" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+      <text x="666" y="51" text-anchor="middle" font-size="8" font-weight="700" fill="#111827">RDS PostgreSQL Privado</text>
+      <text x="666" y="64" text-anchor="middle" font-size="7" fill="#374151">taller2-clima-pg (db.t4g.micro)</text>
+      <text x="666" y="76" text-anchor="middle" font-size="6.8" fill="#4b5563">Sin IP pública · TCP 5432</text>
+      <text x="666" y="88" text-anchor="middle" font-size="6.8" fill="#991b1b">Solo desde taller2-weather-sg</text>
+
+      <line x1="146" y1="67" x2="183" y2="67" stroke="#374151" stroke-width="1.2" marker-end="url(#arr10)"/>
+      <line x1="362" y1="67" x2="401" y2="67" stroke="#374151" stroke-width="1.2" marker-end="url(#arr10)"/>
+      <path d="M 274 100 L 274 109 L 666 109 L 666 103" fill="none" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr10)"/>
+
+      <!-- Zona Laboratorios Independientes -->
+      <rect x="6" y="124" width="748" height="90" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="4,2"/>
+      <text x="16" y="139" font-size="8.2" font-weight="700" fill="#374151">B. LABORATORIOS INDEPENDIENTES (SIN ACOPLAMIENTO DIRECTO) Y REFERENCIA TALLER 1</text>
+
+      <rect x="18" y="150" width="136" height="52" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1"/>
+      <text x="86" y="166" text-anchor="middle" font-size="7.6" font-weight="700" fill="#111827">S3 Privado + IAM (M1/M7)</text>
+      <text x="86" y="179" text-anchor="middle" font-size="6.8" fill="#4b5563">taller2-clima-us-east-2</text>
+      <text x="86" y="191" text-anchor="middle" font-size="6.8" fill="#4b5563">Rol ReadOnly (Simulador)</text>
+
+      <rect x="166" y="150" width="136" height="52" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1"/>
+      <text x="234" y="166" text-anchor="middle" font-size="7.6" font-weight="700" fill="#111827">DynamoDB (Lab 10B)</text>
+      <text x="234" y="179" text-anchor="middle" font-size="6.8" fill="#4b5563">taller2-clima-observaciones</text>
+      <text x="234" y="191" text-anchor="middle" font-size="6.8" fill="#4b5563">On-Demand · Query PK/SK</text>
+
+      <rect x="314" y="150" width="136" height="52" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1"/>
+      <text x="382" y="166" text-anchor="middle" font-size="7.6" font-weight="700" fill="#111827">CloudFormation (Lab 12A)</text>
+      <text x="382" y="179" text-anchor="middle" font-size="6.8" fill="#4b5563">taller2-cfn-demo (YAML)</text>
+      <text x="382" y="191" text-anchor="middle" font-size="6.8" fill="#991b1b">Eliminado (DELETE_COMPLETE)</text>
+
+      <rect x="462" y="150" width="142" height="52" rx="4" fill="#f9fafb" stroke="#6b7280" stroke-width="1"/>
+      <text x="533" y="166" text-anchor="middle" font-size="7.6" font-weight="700" fill="#111827">Elastic Beanstalk (Lab 12B)</text>
+      <text x="533" y="179" text-anchor="middle" font-size="6.8" fill="#4b5563">taller2-clima-eb-env (PaaS)</text>
+      <text x="533" y="191" text-anchor="middle" font-size="6.8" fill="#4b5563">SingleInstance · v1.0/v1.1</text>
+
+      <rect x="616" y="150" width="126" height="52" rx="4" fill="#fef2f2" stroke="#991b1b" stroke-width="1"/>
+      <text x="679" y="166" text-anchor="middle" font-size="7.6" font-weight="700" fill="#991b1b">Taller 1 (Protegido)</text>
+      <text x="679" y="179" text-anchor="middle" font-size="6.8" fill="#374151">taller1-weather-ec2</text>
+      <text x="679" y="191" text-anchor="middle" font-size="6.8" fill="#374151">18.116.235.9 (Intacta)</text>
+    </svg>
+    <div class="caption">Figura 21. Mapa real de integración frente a laboratorios desacoplados en <code>us-east-2</code> (sin conexiones ficticias).</div>
+  </div>
+
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Componente / Laboratorio</th>
+        <th style="width: 20%;">Tipo de relación</th>
+        <th style="width: 56%;">Verificación real de conectividad o aislamiento</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="col-phase">S3 Estático ↔ EC2 Taller 2</td><td><strong>Integrado (Web)</strong></td><td>El portal en S3 enlaza directamente al endpoint público y <code>/health</code> de <code>taller2-weather-ec2</code> (ambos <code>HTTP 200 OK</code>).</td></tr>
+      <tr><td class="col-phase">EC2 Taller 2 ↔ RDS Privado</td><td><strong>Integrado (Red VPC)</strong></td><td>Acceso <code>psql</code> por TCP 5432 desde <code>taller2-weather-sg</code> hacia <code>taller2-rds-sg</code>; la aplicación web pública no depende de RDS en tiempo de ejecución.</td></tr>
+      <tr><td class="col-phase">S3 Privado M1 / IAM / DynamoDB</td><td><strong>Independientes</strong></td><td>Validados desde AWS CloudShell mediante CLI, Policy Simulator y scripts reproducibles sin acoplarlos al tráfico web público.</td></tr>
+      <tr><td class="col-phase">CloudFormation / Beanstalk</td><td><strong>Independientes</strong></td><td><code>taller2-cfn-demo</code> creó/actualizó/eliminó un bucket aislado; <code>taller2-clima-eb-env</code> expone una app Flask ligera propia en su CNAME.</td></tr>
+      <tr><td class="col-phase">EC2 Taller 1</td><td><strong>Aislado y protegido</strong></td><td>Sin modificaciones en instancia ni Security Group; verificado en vivo en <code>http://18.116.235.9/health</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PÁGINA 18: SÍNTESIS TÉCNICA, LIMITACIONES Y LECCIONES APRENDIDAS ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">SÍNTESIS TÉCNICA — DECISIONES DE INGENIERÍA Y LECCIONES APRENDIDAS</div>
+  <h1 class="sec-title">11. Síntesis Arquitectónica, Limitaciones y Aprendizaje</h1>
+
+  <h2 class="sub-title">11.1 Contrastes técnicos clave observados en práctica</h2>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 26%;">Eje de análisis</th>
+        <th style="width: 74%;">Hallazgo técnico fundamentado en la ejecución real del taller</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">EC2 directo vs. Elastic Beanstalk</td>
+        <td>En <code>taller2-weather-ec2</code> (IaaS) fue necesario instalar Docker, gestionar SSH restringido y arrancar manualmente el contenedor. En <code>taller2-clima-eb-env</code> (PaaS), Elastic Beanstalk automatizó el runtime Python 3.12, el despliegue versionado (<code>v1.0 → v1.1</code> en ~24&nbsp;s) y el <em>rollback</em> (~25&nbsp;s), sacrificando control fino sobre el SO.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Infraestructura como Código (IaC)</td>
+        <td>CloudFormation (<code>taller2-stack.yaml</code>) permitió validar sintaxis antes de desplegar, propagar cambios de parámetros sin recrear manualmente el bucket y ejecutar una limpieza atómica (<code>DELETE_COMPLETE</code>), eliminando el riesgo de recursos huérfanos.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">RDS PostgreSQL vs. DynamoDB</td>
+        <td>RDS resolvió consultas relacionales con integridad referencial, <code>JOIN</code>, <code>GROUP BY</code> e índices B-tree (<code>Bitmap Index Scan</code>), requiriendo planificación de red privada y respaldos lógicos. DynamoDB ofreció acceso sin servidor por clave compuesta (<code>PK</code>/<code>SK</code>) con <code>Query</code> sin <code>Scan</code> y escrituras condicionales, sin necesidad de administrar instancias.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Separación IAM vs. Security Groups</td>
+        <td>IAM restringió qué operaciones de API S3 puede invocar un rol (<code>s3:GetObject</code> solo en <code>demo/*</code>), mientras los Security Groups filtraron el tráfico de red por puerto y origen (SSH <code>/32</code>, TCP 5432 únicamente desde <code>taller2-weather-sg</code>). Ambos controles son complementarios y nunca intercambiables.</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Consolidación de respaldo RDS</td>
+        <td>El respaldo original de RDS (<code>taller2_clima_pg_backup.sql</code>, SHA-256 <code>36d3f264...</code>) se conservó intacto como registro de la ejecución inicial. Sobre una instancia local aislada de PostgreSQL 18 se aplicó una migración transaccional que dejó humedad y viento únicamente en los 4 registros de la fecha actual y <code>NULL</code> en los 24 pronósticos futuros, generando un respaldo consolidado independiente (SHA-256 <code>180bf184...</code>) restaurado y verificado en una base vacía.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">11.2 Restricciones reales del entorno, optimización económica y lecciones aprendidas</h2>
+  <p>
+    <strong>Restricciones del plan AWS:</strong> La cuenta AWS Free Plan restringió la creación de recursos comerciales exclusivamente a <code>us-east-2</code> (Ohio), impidiendo aprovisionar un segundo bucket en <code>us-east-1</code> sin migrar a un plan de pago. Asimismo, no se dispuso de un entorno AWS Academy Learner Lab activo en la sesión, por lo que los laboratorios se ejecutaron en la cuenta académica Free Plan respetando estrictamente los créditos disponibles.
+  </p>
+  <p>
+    <strong>Decisiones de optimización económica:</strong> Se priorizaron instancias <code>t3.micro</code> y <code>db.t4g.micro</code> Single-AZ, Elastic Beanstalk en modo <code>SingleInstance</code> (evitando Application Load Balancers), DynamoDB en modo <code>PAY_PER_REQUEST</code>, ausencia total de NAT Gateways y estudio exclusivamente teórico de Amazon Redshift. Todos los recursos creados fueron etiquetados con <code>Project=Taller2-AWS</code> para inventario y limpieza controlada.
+  </p>
+  <p>
+    <strong>Lecciones aprendidas específicas:</strong> (1) contrastar siempre los promedios calculados con los datos fuente mediante pruebas automatizadas permitió detectar y corregir una discrepancia decimal en Santiago de Cali (<code>24,47&nbsp;°C</code>); (2) separar explícitamente mediciones actuales de pronósticos diarios evita introducir ruido semántico en series temporales; (3) la simulación de políticas IAM valida la lógica declarativa sin ejecutar operaciones destructivas, pero debe diferenciarse de una prueba de autorización en tiempo de ejecución; y (4) mantener respaldos lógicos verificados por restauración local desacopla la preservación de evidencia de la permanencia indefinida de instancias de base de datos con costo horario.
+  </p>
+
+  <!-- ==================== PÁGINA 19: VERIFICACIÓN EN VIVO, INVENTARIO Y PROYECCIÓN 7/30 DÍAS ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">CONTROL OPERATIVO — VERIFICACIÓN EN VIVO, INVENTARIO Y COSTOS</div>
+  <h1 class="sec-title">12. Verificación en Vivo, Inventario y Proyección de Costos</h1>
+
+  <h2 class="sub-title">12.1 Enlaces de revisión en vivo verificados (<code>us-east-2</code>)</h2>
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 30%;">Recurso activo</th>
+        <th style="width: 54%;">URL interactiva verificada</th>
+        <th style="width: 16%;">Estado HTTP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-phase">Sitio web estático S3 (Lab 4B)</td>
+        <td><a class="live-link" href="http://taller2-clima-web-lejabamo.s3-website.us-east-2.amazonaws.com/">http://taller2-clima-web-lejabamo.s3-website.us-east-2.amazonaws.com/</a></td>
+        <td><code>200 OK</code></td>
+      </tr>
+      <tr>
+        <td class="col-phase">EC2 Taller 2 (Lab 4A)</td>
+        <td><a class="live-link" href="http://3.142.124.252/">http://3.142.124.252/</a> · <a class="live-link" href="http://3.142.124.252/health">/health</a></td>
+        <td><code>200 OK</code></td>
+      </tr>
+      <tr>
+        <td class="col-phase">Elastic Beanstalk (Lab 12B)</td>
+        <td><a class="live-link" href="http://taller2-clima-eb-env.eba-uipwirg3.us-east-2.elasticbeanstalk.com/">http://taller2-clima-eb-env.eba-uipwirg3.us-east-2.elasticbeanstalk.com/</a> · <a class="live-link" href="http://taller2-clima-eb-env.eba-uipwirg3.us-east-2.elasticbeanstalk.com/health">/health</a></td>
+        <td><code>200 OK</code> (<code>Green</code>)</td>
+      </tr>
+      <tr>
+        <td class="col-phase">Referencia Taller 1 (intacta)</td>
+        <td><a class="live-link" href="http://18.116.235.9/health">http://18.116.235.9/health</a></td>
+        <td><code>200 OK</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">12.2 Inventario consolidado y proyección conjunta de costos (7 y 30 días)</h2>
+  <p>
+    La tabla siguiente proyecta el consumo bruto estimado de los recursos activos en <code>us-east-2</code> (incluyendo cómputo horario, IPv4 públicas a $0.005/h y almacenamiento EBS/RDS) frente a los <strong>$140.00&nbsp;USD en créditos vigentes</strong> ($100.00 iniciales + $40.00 promocionales <em>Explore AWS</em>):
+  </p>
+
+  <table class="hci-table">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Recurso (<code>us-east-2</code>)</th>
+        <th style="width: 24%;">Estado / Retención</th>
+        <th style="width: 14%;">Bruto 7 días</th>
+        <th style="width: 14%;">Bruto 30 días</th>
+        <th style="width: 20%;">Créditos / Neto</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="col-phase">EC2 Taller 1 (<code>t3.micro</code>)</td><td>Activo (protegido)</td><td>$2.74 USD</td><td>$11.73 USD</td><td>Cubierto / $0.00</td></tr>
+      <tr><td class="col-phase">EC2 Taller 2 (<code>t3.micro</code>)</td><td>Activo (evaluación)</td><td>$2.74 USD</td><td>$11.73 USD</td><td>Cubierto / $0.00</td></tr>
+      <tr><td class="col-phase">S3 Estático + S3 Privado</td><td>Activos (&lt;1 MB)</td><td>$0.02 USD</td><td>$0.05 USD</td><td>Cubierto / $0.00</td></tr>
+      <tr><td class="col-phase">Elastic Beanstalk (<code>SingleInstance</code>)</td><td>Activo (sujeto a costos)</td><td>$2.75 USD</td><td>$11.78 USD</td><td>Cubierto / $0.00</td></tr>
+      <tr><td class="col-phase">DynamoDB (<code>On-Demand</code>)</td><td>Activo (4 ítems)</td><td>$0.01 USD</td><td>$0.02 USD</td><td>Cubierto / $0.00</td></tr>
+      <tr><td class="col-phase">IAM + CloudFormation</td><td>Rol activo / Stack eliminado</td><td>$0.00 USD</td><td>$0.00 USD</td><td>N/A / $0.00</td></tr>
+      <tr><td><strong>Subtotal sin RDS</strong></td><td><strong>Retención recomendada</strong></td><td><strong>$8.26 USD</strong></td><td><strong>$35.31 USD</strong></td><td><strong>Saldo est. 30d: ~$104.69</strong></td></tr>
+      <tr><td class="col-phase">RDS PostgreSQL (<code>db.t4g.micro</code>)</td><td>Temporal (respaldado)</td><td>$3.22 USD</td><td>$13.82 USD</td><td>Cubierto / $0.00</td></tr>
+      <tr><td><strong>Total conjunto (con RDS)</strong></td><td><strong>Escenario actual</strong></td><td><strong>$11.48 USD</strong></td><td><strong>$49.13 USD</strong></td><td><strong>Saldo est. 30d: ~$90.87</strong></td></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Criterio de limpieza controlada:</strong> Una vez concluida la verificación, la eliminación de la instancia temporal <code>taller2-clima-pg</code> (sin <em>final snapshot</em>) ahorra $13.82&nbsp;USD/mes de consumo bruto sin afectar ningún servicio web público, dado que el esquema y los 28 registros permanecen preservados y verificados mediante respaldo lógico local.
+  </p>
+
+  <!-- ==================== PÁGINA 20: CONCLUSIONES ESPECÍFICAS Y REFERENCIAS ==================== -->
+  <div class="page-break"></div>
+
+  <div class="eyebrow">CIERRE ACADÉMICO — CONCLUSIONES Y REFERENCIAS BIBLIOGRÁFICAS</div>
+  <h1 class="sec-title">13. Conclusiones y Referencias Bibliográficas</h1>
+
+  <h2 class="sub-title">13.1 Conclusiones específicas</h2>
+  <p>
+    1. <strong>Cobertura integral y trazable de los siete módulos:</strong> Se completó la fundamentación teórica, las dos hojas de trabajo originales del Módulo 1, el análisis de los once servicios clave y del caso oficial de <strong>BMW Group</strong> (&gt;20&nbsp;PB y &gt;100&nbsp;TB/día en su <em>Cloud Data Hub</em>), así como la ejecución práctica de cómputo (EC2), almacenamiento (S3), seguridad (IAM), bases de datos (RDS PostgreSQL y DynamoDB) y automatización (CloudFormation y Elastic Beanstalk) en <code>us-east-2</code>.
+  </p>
+  <p>
+    2. <strong>Arquitectura honesta y coexistencia aislada:</strong> La evolución del <em>Monitor Climático de Colombia</em> permitió demostrar integraciones reales (portal S3 → servicio Docker en EC2 → Open-Meteo API, y acceso privado VPC desde EC2 hacia RDS) manteniendo aislados los laboratorios independientes y preservando intacta la infraestructura productiva del Taller 1 (<code>http://18.116.235.9/health</code>).
+  </p>
+  <p>
+    3. <strong>Calidad de datos y reproducibilidad verificable:</strong> La combinación de scripts SQL/Bash reproducibles, validación de huellas SHA-256 sobre una misma clave S3, pruebas automatizadas de recálculo numérico (confirmando <code>24,47&nbsp;°C</code> en Santiago de Cali) y restauración local de respaldos PostgreSQL garantizó trazabilidad completa sin depender de operaciones manuales irrepetibles.
+  </p>
+  <p>
+    4. <strong>Seguridad por capas y disciplina económica:</strong> Aplicar mínimo privilegio en IAM, restringir SSH a <code>/32</code>, mantener RDS sin exposición pública y evitar servicios sobredimensionados (NAT Gateway, ALB innecesarios y Redshift) permitió operar todo el taller con costo neto de <strong>$0.00&nbsp;USD</strong> sobre un saldo verificado de <strong>$140.00&nbsp;USD</strong> en créditos.
+  </p>
+
+  <h2 class="sub-title">13.2 Referencias bibliográficas (norma APA)</h2>
+  <ul class="refs">
+    <li>Amazon Web Services. (2025). <em>Amazon DynamoDB Developer Guide: Core components and Query operations</em>. <a class="ref-link" href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html">https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html</a></li>
+    <li>Amazon Web Services. (2025). <em>Amazon EC2 Instance Types</em>. <a class="ref-link" href="https://aws.amazon.com/ec2/instance-types/">https://aws.amazon.com/ec2/instance-types/</a></li>
+    <li>Amazon Web Services. (2025). <em>Amazon RDS User Guide: Amazon RDS for PostgreSQL</em>. <a class="ref-link" href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_PostgreSQL.html">https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_PostgreSQL.html</a></li>
+    <li>Amazon Web Services. (2025). <em>Amazon S3 User Guide: Hosting a static website using Amazon S3</em>. <a class="ref-link" href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html">https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html</a></li>
+    <li>Amazon Web Services. (2025). <em>AWS CloudFormation User Guide: Template anatomy and stack lifecycle</em>. <a class="ref-link" href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html">https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html</a></li>
+    <li>Amazon Web Services. (2025). <em>AWS Elastic Beanstalk Developer Guide: Deploying Python applications</em>. <a class="ref-link" href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create-deploy-python-flask.html">https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create-deploy-python-flask.html</a></li>
+    <li>Amazon Web Services. (2025). <em>AWS Global Infrastructure: Regions and Availability Zones</em>. <a class="ref-link" href="https://aws.amazon.com/about-aws/global-infrastructure/regions_az/">https://aws.amazon.com/about-aws/global-infrastructure/regions_az/</a></li>
+    <li>Amazon Web Services. (2025). <em>AWS Identity and Access Management (IAM) User Guide: Security best practices in IAM</em>. <a class="ref-link" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html</a></li>
+    <li>Amazon Web Services. (2025). <em>BMW Group Case Study: Building with the Agility Needed to Democratize Data Usage at Scale</em>. <a class="ref-link" href="https://aws.amazon.com/solutions/case-studies/bmw-group-case-study/">https://aws.amazon.com/solutions/case-studies/bmw-group-case-study/</a></li>
+    <li>Amazon Web Services. (2025). <em>Overview of Amazon Web Services (AWS Whitepaper)</em>. <a class="ref-link" href="https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html">https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html</a></li>
+    <li>Sanabria, J. (2023). <em>Introducción rápida a AWS — Computación Distribuida y Frameworks para Aplicaciones Inteligentes</em>. Universidad del Valle.</li>
+  </ul>
+
+</body>
+</html>

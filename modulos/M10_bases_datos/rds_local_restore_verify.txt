@@ -1,0 +1,16 @@
+﻿ fuentes | ciudades | observaciones 
+---------+----------+---------------
+       1 |        4 |            28
+(1 row)
+
+      ciudad      | dias | temp_promedio_c | min_c | max_c | lluvia_total_mm 
+------------------+------+-----------------+-------+-------+-----------------
+ Santiago de Cali |    7 |           24.47 |  20.0 |  30.2 |            53.9
+ Medellín         |    7 |           23.60 |  17.3 |  30.7 |            19.6
+ Popayán          |    7 |           20.31 |  13.9 |  26.5 |            65.6
+ Bogotá D.C.      |    7 |           16.63 |   8.9 |  23.4 |            17.9
+(4 rows)
+
+
+BACKUP_FILE: backups_locales/taller2_clima_pg_backup.sql (excluido en .gitignore)
+BACKUP_SHA256: 36d3f264d9055369682dc4d1d5cf549658eecdf716fdf1e38a0681a280cd12d2

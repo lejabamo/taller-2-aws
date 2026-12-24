@@ -1,0 +1,57 @@
+=== PON-17: CONSISTENCIA Y CONSOLIDACION DEL RESPALDO LOGICO POSTGRESQL ===
+Respaldo original (RDS): backups_locales/taller2_clima_pg_backup.sql
+SHA-256 original (antes): 36d3f264d9055369682dc4d1d5cf549658eecdf716fdf1e38a0681a280cd12d2
+
+[1] Estado tras restaurar respaldo original (antes de migracion):
+total | actuales_con_datos | futuros_null 
+-------+--------------------+--------------
+    28 |                  4 |            0
+(1 row)
+
+[2] Migracion correctiva transaccional aplicada (BEGIN ... UPDATE ... COMMIT):
+BEGIN
+UPDATE 24
+COMMIT
+
+[3] Verificacion posterior a migracion en db_orig:
+total | actuales_con_datos | futuros_null 
+-------+--------------------+--------------
+    28 |                  4 |           24
+(1 row)
+
+[4] Respaldo corregido generado: backups_locales/taller2_clima_pg_backup_corregido.sql
+SHA-256 corregido: 180bf1848834966636b807138784a996776efcab1c83a89d6c08d6d35179c74d
+SHA-256 original (intacto): 36d3f264d9055369682dc4d1d5cf549658eecdf716fdf1e38a0681a280cd12d2
+
+[5] Restauracion en base vacia independiente (db_verify) — Conteos e integridad:
+fuentes | ciudades | registros | actuales_ok | futuros_null_ok 
+---------+----------+-----------+-------------+-----------------
+       1 |        4 |        28 |           4 |              24
+(1 row)
+
+[6] Contraprueba JOIN + GROUP BY (promedios y conteo de campos no nulos por ciudad):
+ciudad      | dias | promedio_semanal_c | con_humedad | con_viento 
+------------------+------+--------------------+-------------+------------
+ Santiago de Cali |    7 |              24.47 |           1 |          1
+ Medellín         |    7 |              23.60 |           1 |          1
+ Popayán          |    7 |              20.31 |           1 |          1
+ Bogotá D.C.      |    7 |              16.63 |           1 |          1
+(4 rows)
+
+[7] Muestra Popayan (2026-12-23 actual vs 2026-12-24..25 pronostico NULL):
+nombre  | fecha_observacion | temp_avg_c | humedad_pct | viento_kmh 
+---------+-------------------+------------+-------------+------------
+ Popayán | 2026-12-23        |       19.8 |          78 |        6.0
+ Popayán | 2026-12-24        |       20.4 |             |           
+ Popayán | 2026-12-25        |       20.1 |             |           
+(3 rows)
+
+[8] Contraprueba de restriccion UNIQUE (control de duplicados):
+ERROR:  duplicate key value violates unique constraint "uq_obs_ciudad_fecha_fuente"
+DETAIL:  Key (ciudad_id, fecha_observacion, fuente_id)=(2, 2026-12-23, 1) already exists.
+
+[9] Verificacion de persistencia mediante nueva sesion psql:
+bd     | registros_persistidos 
+-----------+-----------------------
+ db_verify |                    28
+(1 row)

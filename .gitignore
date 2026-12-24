@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.ppk
+*.key
+*credentials*
+*secret*
+*.tfvars
+.DS_Store
+evidencias/originales/
+backups_locales/
+*.tmp.pdf

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor Climático de Colombia — Portal Estático S3 (Taller 2 AWS)</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --border: #d1d5db;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --crimson: #991b1b;
+      --dark: #111827;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--dark);
+      color: #ffffff;
+      border-bottom: 4px solid var(--crimson);
+      padding: 1.5rem 1.25rem;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    header p {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin-top: 0.35rem;
+    }
+    main {
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      color: var(--dark);
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.8rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .svc-box {
+      border: 1px solid #e5e7eb;
+      border-left: 3px solid var(--crimson);
+      border-radius: 4px;
+      padding: 0.85rem;
+      background: #fafafa;
+    }
+    .svc-box h3 {
+      font-size: 0.92rem;
+      color: var(--dark);
+      margin-bottom: 0.3rem;
+    }
+    .svc-box p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.05rem;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #7f1d1d; }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f3f4f6; }
+    .arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .node {
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.75rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .arrow { color: var(--crimson); font-weight: 700; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.25rem 1.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.25rem; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="eyebrow">Universidad del Valle · Maestría en Computación · Taller 2 AWS</div>
+      <h1>Monitor Climático de Colombia — Portal Estático en Amazon S3</h1>
+      <p>Laboratorio 4B (Alojamiento web estático en S3) integrado con el servicio dinámico en Amazon EC2 (región us-east-2).</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Presentación del proyecto</h2>
+      <p>
+        Este sitio estático constituye el punto de entrada institucional del <strong>Monitor Climático de Colombia</strong>,
+        desarrollado en el curso de <em>Computación Distribuida y Frameworks para Aplicaciones Inteligentes</em>.
+        Demuestra la separación entre entrega de contenido estático en <strong>Amazon S3</strong> y cómputo dinámico contenerizado
+        en una instancia independiente de <strong>Amazon EC2</strong> (<code>taller2-weather-ec2</code>).
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="http://3.142.124.252/" target="_blank" rel="noopener">Abrir Aplicación EC2 (Taller 2)</a>
+        <a class="btn btn-outline" href="http://3.142.124.252/health" target="_blank" rel="noopener">Verificar /health (JSON)</a>
+        <a class="btn btn-outline" href="http://3.142.124.252/api/weather/popayan" target="_blank" rel="noopener">API Clima Popayán</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Arquitectura básica (Módulo 4 y Módulo 7)</h2>
+      <p>Flujo de separación de capas en <code>us-east-2</code> (Ohio) con etiqueta <code>Project=Taller2-AWS</code>:</p>
+      <div class="arch-flow">
+        <span class="node">Usuario (Navegador)</span>
+        <span class="arrow">→</span>
+        <span class="node">Amazon S3 (Sitio estático)</span>
+        <span class="arrow">→</span>
+        <span class="node">Amazon EC2 (taller2-weather-ec2 · HTTP :80)</span>
+        <span class="arrow">→</span>
+        <span class="node">Open-Meteo API</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Servicios AWS utilizados en esta etapa</h2>
+      <div class="grid">
+        <div class="svc-box">
+          <h3>Amazon S3 (Sitio Estático)</h3>
+          <p>Bucket independiente con alojamiento web estático habilitado y política de lectura acotada exclusivamente al contenido público previsto.</p>
+        </div>
+        <div class="svc-box">
+          <h3>Amazon EC2 (t3.micro)</h3>
+          <p>Instancia Ubuntu independiente con Docker, grupo de seguridad dedicado (SSH restringido a IP /32 y HTTP público en puerto 80).</p>
+        </div>
+        <div class="svc-box">
+          <h3>Amazon S3 (Almacenamiento Privado)</h3>
+          <p>Bucket privado del Módulo 1 con bloqueo total de acceso público para objetos meteorológicos demostrativos.</p>
+        </div>
+        <div class="svc-box">
+          <h3>AWS IAM (Mínimo Privilegio)</h3>
+          <p>Rol <code>Taller2WeatherReadOnlyRole</code> con política personalizada acotada a lectura del prefijo <code>demo/*</code> y validada con Policy Simulator.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Ing. Leonardo Javier Bastidas Moreno · Computación Distribuida · Universidad del Valle · Región AWS: <code>us-east-2</code>
+    </div>
+  </footer>
+</body>
+</html>

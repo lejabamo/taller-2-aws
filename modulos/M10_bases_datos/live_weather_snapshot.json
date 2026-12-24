@@ -1,0 +1,306 @@
+﻿[
+    {
+        "altitude_m":  1760,
+        "city":  "Popayán",
+        "city_key":  "popayan",
+        "coordinates":  {
+                            "lat":  2.4448,
+                            "lon":  -76.6147
+                        },
+        "current":  {
+                        "humidity_pct":  78,
+                        "precipitation_mm":  0.0,
+                        "temperature_c":  20.6,
+                        "wind_kmh":  6.0
+                    },
+        "daily":  [
+                      {
+                          "date":  "2026-12-23",
+                          "precipitation_mm":  1.2,
+                          "temp_avg_c":  19.8,
+                          "temp_max_c":  25.7,
+                          "temp_min_c":  13.9
+                      },
+                      {
+                          "date":  "2026-12-24",
+                          "precipitation_mm":  0.9,
+                          "temp_avg_c":  20.4,
+                          "temp_max_c":  26.5,
+                          "temp_min_c":  14.4
+                      },
+                      {
+                          "date":  "2026-12-25",
+                          "precipitation_mm":  17.5,
+                          "temp_avg_c":  20.1,
+                          "temp_max_c":  25.1,
+                          "temp_min_c":  15.1
+                      },
+                      {
+                          "date":  "2026-12-26",
+                          "precipitation_mm":  12.5,
+                          "temp_avg_c":  20.0,
+                          "temp_max_c":  23.9,
+                          "temp_min_c":  16.1
+                      },
+                      {
+                          "date":  "2026-12-27",
+                          "precipitation_mm":  4.7,
+                          "temp_avg_c":  20.3,
+                          "temp_max_c":  26.2,
+                          "temp_min_c":  14.4
+                      },
+                      {
+                          "date":  "2026-12-28",
+                          "precipitation_mm":  15.2,
+                          "temp_avg_c":  21.0,
+                          "temp_max_c":  25.7,
+                          "temp_min_c":  16.3
+                      },
+                      {
+                          "date":  "2026-12-29",
+                          "precipitation_mm":  13.5,
+                          "temp_avg_c":  20.6,
+                          "temp_max_c":  25.0,
+                          "temp_min_c":  16.2
+                      }
+                  ],
+        "department":  "Cauca",
+        "host_node":  "e0658347d485",
+        "source":  "open-meteo-live",
+        "summary_7d":  {
+                           "avg_temp_c":  20.3,
+                           "max_temp_c":  26.5,
+                           "min_temp_c":  13.9,
+                           "total_precipitation_mm":  65.5
+                       },
+        "timestamp_utc":  "2026-12-23 22:49:17 UTC"
+    },
+    {
+        "altitude_m":  1018,
+        "city":  "Santiago de Cali",
+        "city_key":  "cali",
+        "coordinates":  {
+                            "lat":  3.4516,
+                            "lon":  -76.532
+                        },
+        "current":  {
+                        "humidity_pct":  71,
+                        "precipitation_mm":  0.0,
+                        "temperature_c":  26.6,
+                        "wind_kmh":  2.9
+                    },
+        "daily":  [
+                      {
+                          "date":  "2026-12-23",
+                          "precipitation_mm":  0.9,
+                          "temp_avg_c":  25.5,
+                          "temp_max_c":  29.8,
+                          "temp_min_c":  21.2
+                      },
+                      {
+                          "date":  "2026-12-24",
+                          "precipitation_mm":  0.6,
+                          "temp_avg_c":  25.8,
+                          "temp_max_c":  30.2,
+                          "temp_min_c":  21.4
+                      },
+                      {
+                          "date":  "2026-12-25",
+                          "precipitation_mm":  6.8,
+                          "temp_avg_c":  24.6,
+                          "temp_max_c":  28.5,
+                          "temp_min_c":  20.8
+                      },
+                      {
+                          "date":  "2026-12-26",
+                          "precipitation_mm":  19.2,
+                          "temp_avg_c":  23.6,
+                          "temp_max_c":  27.3,
+                          "temp_min_c":  20.0
+                      },
+                      {
+                          "date":  "2026-12-27",
+                          "precipitation_mm":  10.5,
+                          "temp_avg_c":  24.8,
+                          "temp_max_c":  28.9,
+                          "temp_min_c":  20.7
+                      },
+                      {
+                          "date":  "2026-12-28",
+                          "precipitation_mm":  12.4,
+                          "temp_avg_c":  23.5,
+                          "temp_max_c":  26.7,
+                          "temp_min_c":  20.3
+                      },
+                      {
+                          "date":  "2026-12-29",
+                          "precipitation_mm":  3.5,
+                          "temp_avg_c":  23.5,
+                          "temp_max_c":  26.6,
+                          "temp_min_c":  20.4
+                      }
+                  ],
+        "department":  "Valle del Cauca",
+        "host_node":  "e0658347d485",
+        "source":  "open-meteo-live",
+        "summary_7d":  {
+                           "avg_temp_c":  24.5,
+                           "max_temp_c":  30.2,
+                           "min_temp_c":  20.0,
+                           "total_precipitation_mm":  53.9
+                       },
+        "timestamp_utc":  "2026-12-23 22:49:18 UTC"
+    },
+    {
+        "altitude_m":  2625,
+        "city":  "Bogotá D.C.",
+        "city_key":  "bogota",
+        "coordinates":  {
+                            "lat":  4.711,
+                            "lon":  -74.0721
+                        },
+        "current":  {
+                        "humidity_pct":  61,
+                        "precipitation_mm":  0.0,
+                        "temperature_c":  18.8,
+                        "wind_kmh":  8.6
+                    },
+        "daily":  [
+                      {
+                          "date":  "2026-12-23",
+                          "precipitation_mm":  0.2,
+                          "temp_avg_c":  16.2,
+                          "temp_max_c":  22.5,
+                          "temp_min_c":  9.9
+                      },
+                      {
+                          "date":  "2026-12-24",
+                          "precipitation_mm":  0.1,
+                          "temp_avg_c":  16.1,
+                          "temp_max_c":  22.7,
+                          "temp_min_c":  9.5
+                      },
+                      {
+                          "date":  "2026-12-25",
+                          "precipitation_mm":  0.2,
+                          "temp_avg_c":  16.1,
+                          "temp_max_c":  23.4,
+                          "temp_min_c":  8.9
+                      },
+                      {
+                          "date":  "2026-12-26",
+                          "precipitation_mm":  3.2,
+                          "temp_avg_c":  17.0,
+                          "temp_max_c":  22.6,
+                          "temp_min_c":  11.4
+                      },
+                      {
+                          "date":  "2026-12-27",
+                          "precipitation_mm":  2.4,
+                          "temp_avg_c":  17.4,
+                          "temp_max_c":  21.8,
+                          "temp_min_c":  12.9
+                      },
+                      {
+                          "date":  "2026-12-28",
+                          "precipitation_mm":  3.0,
+                          "temp_avg_c":  16.9,
+                          "temp_max_c":  22.0,
+                          "temp_min_c":  11.7
+                      },
+                      {
+                          "date":  "2026-12-29",
+                          "precipitation_mm":  8.8,
+                          "temp_avg_c":  16.7,
+                          "temp_max_c":  21.9,
+                          "temp_min_c":  11.5
+                      }
+                  ],
+        "department":  "Cundinamarca",
+        "host_node":  "e0658347d485",
+        "source":  "open-meteo-live",
+        "summary_7d":  {
+                           "avg_temp_c":  16.6,
+                           "max_temp_c":  23.4,
+                           "min_temp_c":  8.9,
+                           "total_precipitation_mm":  17.9
+                       },
+        "timestamp_utc":  "2026-12-23 22:49:18 UTC"
+    },
+    {
+        "altitude_m":  1495,
+        "city":  "Medellín",
+        "city_key":  "medellin",
+        "coordinates":  {
+                            "lat":  6.2442,
+                            "lon":  -75.5812
+                        },
+        "current":  {
+                        "humidity_pct":  67,
+                        "precipitation_mm":  0.0,
+                        "temperature_c":  24.8,
+                        "wind_kmh":  6.1
+                    },
+        "daily":  [
+                      {
+                          "date":  "2026-12-23",
+                          "precipitation_mm":  0.0,
+                          "temp_avg_c":  23.7,
+                          "temp_max_c":  29.4,
+                          "temp_min_c":  18.0
+                      },
+                      {
+                          "date":  "2026-12-24",
+                          "precipitation_mm":  0.0,
+                          "temp_avg_c":  24.4,
+                          "temp_max_c":  30.7,
+                          "temp_min_c":  18.0
+                      },
+                      {
+                          "date":  "2026-12-25",
+                          "precipitation_mm":  3.4,
+                          "temp_avg_c":  23.6,
+                          "temp_max_c":  28.8,
+                          "temp_min_c":  18.5
+                      },
+                      {
+                          "date":  "2026-12-26",
+                          "precipitation_mm":  0.3,
+                          "temp_avg_c":  23.6,
+                          "temp_max_c":  29.8,
+                          "temp_min_c":  17.3
+                      },
+                      {
+                          "date":  "2026-12-27",
+                          "precipitation_mm":  4.2,
+                          "temp_avg_c":  23.9,
+                          "temp_max_c":  29.3,
+                          "temp_min_c":  18.4
+                      },
+                      {
+                          "date":  "2026-12-28",
+                          "precipitation_mm":  4.5,
+                          "temp_avg_c":  22.9,
+                          "temp_max_c":  27.6,
+                          "temp_min_c":  18.2
+                      },
+                      {
+                          "date":  "2026-12-29",
+                          "precipitation_mm":  7.2,
+                          "temp_avg_c":  23.1,
+                          "temp_max_c":  28.3,
+                          "temp_min_c":  18.0
+                      }
+                  ],
+        "department":  "Antioquia",
+        "host_node":  "e0658347d485",
+        "source":  "open-meteo-live",
+        "summary_7d":  {
+                           "avg_temp_c":  23.6,
+                           "max_temp_c":  30.7,
+                           "min_temp_c":  17.3,
+                           "total_precipitation_mm":  19.6
+                       },
+        "timestamp_utc":  "2026-12-23 22:49:18 UTC"
+    }
+]

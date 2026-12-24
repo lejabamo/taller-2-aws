@@ -1,0 +1,71 @@
+                     List of tables
+ Schema |           Name           | Type  |   Owner    
+--------+--------------------------+-------+------------
+ public | ciudades                 | table | climaadmin
+ public | fuentes_datos            | table | climaadmin
+ public | observaciones_climaticas | table | climaadmin
+(3 rows)
+
+                                            Table "public.fuentes_datos"
+     Column     |           Type           | Collation | Nullable |                     Default                      
+----------------+--------------------------+-----------+----------+--------------------------------------------------
+ fuente_id      | integer                  |           | not null | nextval('fuentes_datos_fuente_id_seq'::regclass)
+ codigo         | character varying(40)    |           | not null | 
+ nombre         | character varying(100)   |           | not null | 
+ tipo           | character varying(30)    |           | not null | 
+ url_referencia | text                     |           | not null | 
+ creado_en      | timestamp with time zone |           | not null | now()
+Indexes:
+    "fuentes_datos_pkey" PRIMARY KEY, btree (fuente_id)
+    "fuentes_datos_codigo_key" UNIQUE CONSTRAINT, btree (codigo)
+Check constraints:
+    "fuentes_datos_tipo_check" CHECK (tipo::text = ANY (ARRAY['API_PUBLICA'::character varying, 'ESTACION_LOCAL'::character varying, 'SINTETICO'::character varying]::text[]))
+Referenced by:
+    TABLE "observaciones_climaticas" CONSTRAINT "observaciones_climaticas_fuente_id_fkey" FOREIGN KEY (fuente_id) REFERENCES fuentes_datos(fuente_id) ON DELETE RESTRICT
+
+                                          Table "public.ciudades"
+    Column    |         Type          | Collation | Nullable |                   Default                   
+--------------+-----------------------+-----------+----------+---------------------------------------------
+ ciudad_id    | integer               |           | not null | nextval('ciudades_ciudad_id_seq'::regclass)
+ codigo       | character varying(30) |           | not null | 
+ nombre       | character varying(80) |           | not null | 
+ departamento | character varying(80) |           | not null | 
+ latitud      | numeric(7,4)          |           | not null | 
+ longitud     | numeric(7,4)          |           | not null | 
+ altitud_m    | integer               |           | not null | 
+Indexes:
+    "ciudades_pkey" PRIMARY KEY, btree (ciudad_id)
+    "ciudades_codigo_key" UNIQUE CONSTRAINT, btree (codigo)
+Check constraints:
+    "ciudades_altitud_m_check" CHECK (altitud_m >= 0)
+Referenced by:
+    TABLE "observaciones_climaticas" CONSTRAINT "observaciones_climaticas_ciudad_id_fkey" FOREIGN KEY (ciudad_id) REFERENCES ciudades(ciudad_id) ON DELETE RESTRICT
+
+                                                Table "public.observaciones_climaticas"
+      Column       |           Type           | Collation | Nullable |                             Default                              
+-------------------+--------------------------+-----------+----------+------------------------------------------------------------------
+ observacion_id    | integer                  |           | not null | nextval('observaciones_climaticas_observacion_id_seq'::regclass)
+ ciudad_id         | integer                  |           | not null | 
+ fuente_id         | integer                  |           | not null | 
+ fecha_observacion | date                     |           | not null | 
+ temp_min_c        | numeric(4,1)             |           | not null | 
+ temp_avg_c        | numeric(4,1)             |           | not null | 
+ temp_max_c        | numeric(4,1)             |           | not null | 
+ precipitacion_mm  | numeric(5,1)             |           | not null | 
+ humedad_pct       | smallint                 |           |          | 
+ viento_kmh        | numeric(5,1)             |           |          | 
+ actualizado_en    | timestamp with time zone |           | not null | now()
+Indexes:
+    "observaciones_climaticas_pkey" PRIMARY KEY, btree (observacion_id)
+    "idx_obs_ciudad_fecha" btree (ciudad_id, fecha_observacion)
+    "idx_obs_fecha" btree (fecha_observacion)
+    "uq_obs_ciudad_fecha_fuente" UNIQUE CONSTRAINT, btree (ciudad_id, fecha_observacion, fuente_id)
+Check constraints:
+    "chk_rango_temp" CHECK (temp_min_c <= temp_avg_c AND temp_avg_c <= temp_max_c)
+    "observaciones_climaticas_humedad_pct_check" CHECK (humedad_pct >= 0 AND humedad_pct <= 100)
+    "observaciones_climaticas_precipitacion_mm_check" CHECK (precipitacion_mm >= 0::numeric)
+    "observaciones_climaticas_viento_kmh_check" CHECK (viento_kmh >= 0::numeric)
+Foreign-key constraints:
+    "observaciones_climaticas_ciudad_id_fkey" FOREIGN KEY (ciudad_id) REFERENCES ciudades(ciudad_id) ON DELETE RESTRICT
+    "observaciones_climaticas_fuente_id_fkey" FOREIGN KEY (fuente_id) REFERENCES fuentes_datos(fuente_id) ON DELETE RESTRICT
+

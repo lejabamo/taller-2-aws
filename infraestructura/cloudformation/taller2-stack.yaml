@@ -1,0 +1,68 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Taller 2 AWS (Modulo 12 - Infraestructura como Codigo con CloudFormation).
+  Aprovisiona un bucket S3 privado independiente para archivo meteorologico del
+  Monitor Climatico de Colombia, con cifrado SSE-S3, bloqueo total de acceso publico
+  y politica de ciclo de vida parametrizada.
+
+Parameters:
+  BucketNamePrefix:
+    Type: String
+    Default: taller2-cfn-clima-archivo
+    Description: Prefijo descriptivo para el bucket S3 privado gestionado por CloudFormation.
+  RetentionDays:
+    Type: Number
+    Default: 30
+    MinValue: 7
+    MaxValue: 365
+    Description: Dias de retencion antes de expiracion automatica de objetos temporales.
+  EnvironmentTag:
+    Type: String
+    Default: Lab-M12
+    AllowedValues:
+      - Lab-M12
+      - Lab-M12-Updated
+    Description: Etiqueta de entorno para demostrar actualizacion controlada del stack.
+
+Resources:
+  WeatherArchiveBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${BucketNamePrefix}-${AWS::Region}-lejabamo'
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireTemporaryWeatherSnapshots
+            Status: Enabled
+            ExpirationInDays: !Ref RetentionDays
+      Tags:
+        - Key: Project
+          Value: Taller2-AWS
+        - Key: Module
+          Value: M12-CloudFormation
+        - Key: Environment
+          Value: !Ref EnvironmentTag
+        - Key: ManagedBy
+          Value: CloudFormation
+
+Outputs:
+  ArchiveBucketName:
+    Description: Nombre del bucket S3 privado creado por el stack de CloudFormation.
+    Value: !Ref WeatherArchiveBucket
+  ArchiveBucketArn:
+    Description: ARN del bucket S3 aprovisionado.
+    Value: !GetAtt WeatherArchiveBucket.Arn
+  ConfiguredRetentionDays:
+    Description: Dias de retencion configurados en la regla de ciclo de vida.
+    Value: !Ref RetentionDays
+  ConfiguredEnvironment:
+    Description: Etiqueta Environment aplicada al recurso.
+    Value: !Ref EnvironmentTag

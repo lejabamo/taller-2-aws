@@ -1,0 +1,11 @@
+{
+  "project": "Monitor Climatico de Colombia - Taller 2 AWS",
+  "version": "1.1-updated",
+  "city": "Popayan",
+  "department": "Cauca",
+  "observed_at_utc": "2026-12-23T21:20:00Z",
+  "temperature_c": 22.8,
+  "humidity_pct": 64,
+  "wind_kmh": 5.8,
+  "source": "taller2-multiregion-demo-updated"
+}
